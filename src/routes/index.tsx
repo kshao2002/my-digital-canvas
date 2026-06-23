@@ -1,8 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import resumeAsset from "@/assets/resume.pdf.asset.json";
+import headshotAsset from "@/assets/headshot.jpeg.asset.json";
 
 const resumeUrl = resumeAsset.url;
+const headshotUrl = headshotAsset.url;
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -101,7 +103,7 @@ function Home() {
 
     const update = () => {
       const trigger = NAV_HEIGHT + Math.round(window.innerHeight / 3);
-      let current = sections[0].id;
+      let current: string = sections[0].id;
       for (const { id } of sections) {
         const el = document.getElementById(id);
         if (el && el.getBoundingClientRect().top <= trigger) {
@@ -126,6 +128,11 @@ function Home() {
           {/* Sticky left */}
           <header className="lg:sticky lg:top-[57px] lg:flex lg:max-h-[calc(100vh-57px)] lg:w-1/2 lg:flex-col lg:justify-between lg:py-24">
             <div>
+              <img
+                src={headshotUrl}
+                alt="Portrait of Kevin Shao"
+                className="mb-6 h-24 w-24 rounded-full object-cover ring-1 ring-border sm:h-28 sm:w-28"
+              />
               <h1 className="text-4xl font-medium tracking-tight text-foreground sm:text-5xl">
                 Kevin Shao
               </h1>
