@@ -26,28 +26,44 @@ const sections = [
 
 const experience = [
   {
-    period: "2024 — Present",
-    role: "Your current role",
-    org: "Company",
+    period: "Aug 2025 — Present",
+    role: "Business Analyst, Mainstreet Customer Management Strategy",
+    org: "Capital One",
     blurb:
-      "A short description of what you do here — the kinds of problems you work on, the teams you partner with, and the outcomes you're proud of.",
-    tags: ["Tag", "Tag", "Tag"],
+      "Built Tableau dashboards tracking 6 months of performance across 360K accounts for a $100M customer valuation model test. Developed a customer-level min-max valuation formula for Quicksilver, Platinum, and VentureOne by analyzing 40M+ rows of statement data in SQL. Shipped a GitHub SQL script library — documented and QA'd with Gemini — now adopted by 20+ analysts across 5 teams.",
+    tags: ["SQL", "Tableau", "GitHub", "Gemini"],
   },
   {
-    period: "2022 — 2024",
-    role: "Previous role",
-    org: "Company",
+    period: "Jul 2024 — Dec 2024",
+    role: "Associate Intern",
+    org: "Stax",
     blurb:
-      "A line or two about the work — shipped X, scaled Y, learned Z. Replace with the real story when you're ready.",
-    tags: ["Tag", "Tag"],
+      "Led primary research across 4 commercial due diligence projects — sourced 5K+ candidates and ran 80+ expert interviews. Provided sell-side diligence to a global investment bank on a $1.5B automation services sale, including a 400-response customer survey and whitespace analysis. Validated investment hypotheses on a $1.2B HVAC distributor for a PE fund.",
+    tags: ["Due Diligence", "Market Sizing", "Survey Design"],
   },
   {
-    period: "2020 — 2022",
-    role: "Earlier role",
-    org: "Company",
+    period: "Sep 2023 — Jun 2024",
+    role: "Director of Growth Strategy",
+    org: "CareWallet",
     blurb:
-      "What you built and who you built it with. Keep it short — three sentences max reads best in this layout.",
-    tags: ["Tag", "Tag", "Tag"],
+      "Engineered the GTM and financial strategy for a HIPAA-compliant B2B SaaS startup. Engaged accelerators, pre-seed investors, and 1000+ potential end users to validate the business model and support MVP development. Ran discovery with 6 cyber insurance carriers to inform a build-vs-buy decision and the preliminary pricing model.",
+    tags: ["GTM", "B2B SaaS", "HealthTech"],
+  },
+  {
+    period: "Jan 2023 — Jun 2023",
+    role: "Management Consultant Intern",
+    org: "PricewaterhouseCoopers",
+    blurb:
+      "Supported a ~$600K IT system implementation sale for a university's EPM function through Tableau dashboarding. Managed data migration across 4 sub-teams and 30 stakeholders during the sign-to-close of a $15B+ PharmaCo carve-out. Synthesized 2K+ datapoints from process intelligence surveys for a $20B+ medical devices manufacturer.",
+    tags: ["Tableau", "Carve-out", "EPM"],
+  },
+  {
+    period: "Jan 2022 — Jul 2022",
+    role: "Digital Health Knowledge Intern",
+    org: "Boston Consulting Group",
+    blurb:
+      "Codified proprietary insights across client contexts, including a customer journey map for a digital clinic. Coordinated with 80+ research teams on urgent asks. Owned 5 content workstreams and led a GUI revamp that lifted target stakeholder engagement on the topic microsite by ~15%.",
+    tags: ["Digital Health", "Research", "Excel"],
   },
 ];
 
