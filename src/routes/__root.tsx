@@ -11,7 +11,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-
+import { SiteNav } from "../components/site-nav";
 
 function NotFoundComponent() {
   return (
@@ -115,7 +115,10 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <Outlet />
+      <SiteNav />
+      <div className="pt-[57px]">
+        <Outlet />
+      </div>
     </QueryClientProvider>
   );
 }

@@ -122,7 +122,7 @@ function Home() {
       <div className="mx-auto max-w-screen-xl px-6 md:px-12 lg:px-24 py-12 md:py-0">
         <div className="lg:flex lg:justify-between lg:gap-4">
           {/* Sticky left */}
-          <header className="lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-1/2 lg:flex-col lg:justify-between lg:py-24">
+          <header className="lg:sticky lg:top-[57px] lg:flex lg:max-h-[calc(100vh-57px)] lg:w-1/2 lg:flex-col lg:justify-between lg:py-24">
             <div>
               <h1 className="text-4xl font-medium tracking-tight text-foreground sm:text-5xl">
                 Kevin Shao
