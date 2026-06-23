@@ -3,9 +3,9 @@ import { createFileRoute } from "@tanstack/react-router";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About — Your Name" },
+      { title: "About — Kevin Shao" },
       { name: "description", content: "A little about me — what I do, what I'm curious about, and how I got here." },
-      { property: "og:title", content: "About — Your Name" },
+      { property: "og:title", content: "About — Kevin Shao" },
       { property: "og:description", content: "A little about me — what I do, what I'm curious about, and how I got here." },
     ],
     links: [{ rel: "canonical", href: "/about" }],
@@ -42,7 +42,7 @@ function AboutPage() {
       <div className="mt-14 grid gap-12 md:grid-cols-3">
         <div className="space-y-6 text-base leading-relaxed text-muted-foreground md:col-span-2">
           <p>
-            I'm <span className="text-foreground">Your Name</span>, based somewhere with good
+            I'm <span className="text-foreground">Kevin Shao</span>, based somewhere with good
             light and decent coffee. My professional work sits at the intersection of
             craft and care — I like problems that reward patience.
           </p>

@@ -78,12 +78,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Your Name — Personal Website" },
-      { name: "description", content: "Personal site of Your Name. Professional work, photography and notes on things I love." },
-      { property: "og:title", content: "Your Name — Personal Website" },
-      { property: "og:description", content: "Personal site of Your Name. Professional work, photography and notes on things I love." },
+      { title: "Kevin Shao — Personal Website" },
+      { name: "description", content: "Personal site of Kevin Shao. Professional work, photography and notes on things I love." },
+      { property: "og:title", content: "Kevin Shao — Personal Website" },
+      { property: "og:description", content: "Personal site of Kevin Shao. Professional work, photography and notes on things I love." },
       { property: "og:type", content: "website" },
-      { property: "og:site_name", content: "Your Name" },
+      { property: "og:site_name", content: "Kevin Shao" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [

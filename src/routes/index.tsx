@@ -4,9 +4,9 @@ import heroImg from "@/assets/hero.jpg";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Your Name — Personal Website" },
+      { title: "Kevin Shao — Personal Website" },
       { name: "description", content: "Designer, photographer, and curious human. A small home on the internet for my work and the things I love." },
-      { property: "og:title", content: "Your Name — Personal Website" },
+      { property: "og:title", content: "Kevin Shao — Personal Website" },
       { property: "og:description", content: "Designer, photographer, and curious human. A small home on the internet for my work and the things I love." },
     ],
     links: [{ rel: "canonical", href: "/" }],
@@ -25,7 +25,7 @@ function Index() {
             A personal site
           </p>
           <h1 className="font-display text-balance text-5xl leading-[1.05] text-foreground md:text-7xl">
-            Hello, I'm <em className="text-clay">Your Name</em>.
+            Hello, I'm <em className="text-clay">Kevin Shao</em>.
             <br />A maker of small,
             <br />careful things.
           </h1>
