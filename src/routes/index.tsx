@@ -89,9 +89,8 @@ const projects = [
 ];
 
 const socials = [
-  { label: "GitHub", href: "#" },
-  { label: "LinkedIn", href: "#" },
-  { label: "Instagram", href: "#" },
+  { label: "LinkedIn", href: "https://linkedin.com/in/kevin-shao" },
+  { label: "Résumé", href: resumeUrl },
   { label: "Email", href: "mailto:kshao2002@gmail.com" },
 ];
 
