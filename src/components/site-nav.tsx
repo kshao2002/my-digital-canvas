@@ -4,6 +4,7 @@ const links = [
   { to: "/", label: "Home", exact: true },
   { to: "/photos", label: "Photos", exact: false },
   { to: "/interests", label: "Interests", exact: false },
+  { to: "/contact", label: "Contact", exact: false },
 ] as const;
 
 export function SiteNav() {

@@ -21,7 +21,6 @@ const sections = [
   { id: "about", label: "About" },
   { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },
-  { id: "contact", label: "Contact" },
 ] as const;
 
 const experience = [
@@ -98,20 +97,23 @@ function Home() {
   const [active, setActive] = useState<string>("about");
 
   useEffect(() => {
-    const obs = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible) setActive(visible.target.id);
-      },
-      { rootMargin: "-40% 0px -50% 0px", threshold: [0, 0.25, 0.5, 1] },
-    );
-    sections.forEach((s) => {
-      const el = document.getElementById(s.id);
-      if (el) obs.observe(el);
-    });
-    return () => obs.disconnect();
+    const NAV_HEIGHT = 57;
+
+    const update = () => {
+      const trigger = NAV_HEIGHT + Math.round(window.innerHeight / 3);
+      let current = sections[0].id;
+      for (const { id } of sections) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= trigger) {
+          current = id;
+        }
+      }
+      setActive(current);
+    };
+
+    window.addEventListener("scroll", update, { passive: true });
+    update();
+    return () => window.removeEventListener("scroll", update);
   }, []);
 
   return (
@@ -310,31 +312,12 @@ function Home() {
               </ul>
             </section>
 
-            {/* Contact */}
-            <section
-              id="contact"
-              aria-label="Get in touch"
-              className="mb-16 scroll-mt-16 lg:scroll-mt-24"
-            >
-              <SectionHeader title="Contact" />
-              <p className="max-w-md text-base leading-relaxed text-muted-foreground">
-                The inbox is open. Best for slow conversations, project
-                enquiries, and the occasional kind note.
+            <footer className="mb-16 text-xs text-muted-foreground">
+              <p>
+                Built quietly in {new Date().getFullYear()}. Set in Inter Tight
+                and JetBrains Mono.
               </p>
-              <a
-                href="mailto:kshao2002@gmail.com"
-                className="mt-6 inline-flex items-center gap-2 border-b border-mint/40 pb-1 text-base font-medium text-foreground hover:border-mint hover:text-mint"
-              >
-                kshao2002@gmail.com <span aria-hidden>→</span>
-              </a>
-
-              <footer className="mt-24 text-xs text-muted-foreground">
-                <p>
-                  Built quietly in {new Date().getFullYear()}. Set in Inter Tight
-                  and JetBrains Mono.
-                </p>
-              </footer>
-            </section>
+            </footer>
           </main>
         </div>
       </div>
