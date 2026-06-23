@@ -2,12 +2,12 @@
 @source "../src";
 @import "tw-animate-css";
 
-@import "@fontsource/fraunces/400.css";
-@import "@fontsource/fraunces/500.css";
-@import "@fontsource/fraunces/600.css";
+@import "@fontsource/inter-tight/300.css";
 @import "@fontsource/inter-tight/400.css";
 @import "@fontsource/inter-tight/500.css";
 @import "@fontsource/inter-tight/600.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -17,8 +17,9 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
 
-  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-display: "Inter Tight", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Inter Tight", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -39,38 +40,36 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-sand: var(--sand);
-  --color-clay: var(--clay);
-  --color-walnut: var(--walnut);
+  --color-moss: var(--moss);
+  --color-mint: var(--mint);
 }
 
 :root {
-  --radius: 0.5rem;
+  --radius: 0.25rem;
 
-  /* Warm Personal palette */
-  --background: oklch(0.972 0.012 80);          /* #faf8f5 cream */
-  --foreground: oklch(0.28 0.018 60);           /* deep walnut */
-  --card: oklch(0.955 0.016 78);
-  --card-foreground: oklch(0.28 0.018 60);
-  --popover: oklch(0.972 0.012 80);
-  --popover-foreground: oklch(0.28 0.018 60);
-  --primary: oklch(0.48 0.04 55);               /* #8b7355 walnut */
-  --primary-foreground: oklch(0.972 0.012 80);
-  --secondary: oklch(0.935 0.022 78);           /* #f0ebe3 */
-  --secondary-foreground: oklch(0.32 0.025 60);
-  --muted: oklch(0.935 0.022 78);
-  --muted-foreground: oklch(0.5 0.025 60);
-  --accent: oklch(0.78 0.05 75);                /* #c9b99a sand */
-  --accent-foreground: oklch(0.28 0.018 60);
+  /* Forest theme — base #0F330F */
+  --background: oklch(0.255 0.064 145);          /* #0F330F deep forest */
+  --foreground: oklch(0.93 0.025 130);           /* warm off-white #e8efe2 */
+  --card: oklch(0.30 0.055 145);
+  --card-foreground: oklch(0.93 0.025 130);
+  --popover: oklch(0.255 0.064 145);
+  --popover-foreground: oklch(0.93 0.025 130);
+  --primary: oklch(0.82 0.14 140);               /* mint highlight */
+  --primary-foreground: oklch(0.20 0.05 145);
+  --secondary: oklch(0.32 0.05 145);
+  --secondary-foreground: oklch(0.93 0.025 130);
+  --muted: oklch(0.32 0.04 145);
+  --muted-foreground: oklch(0.70 0.025 130);     /* slate-ish muted text */
+  --accent: oklch(0.82 0.14 140);
+  --accent-foreground: oklch(0.20 0.05 145);
   --destructive: oklch(0.55 0.18 30);
   --destructive-foreground: oklch(0.98 0.005 80);
-  --border: oklch(0.88 0.018 78);
-  --input: oklch(0.88 0.018 78);
-  --ring: oklch(0.48 0.04 55);
+  --border: oklch(0.36 0.04 145);
+  --input: oklch(0.36 0.04 145);
+  --ring: oklch(0.82 0.14 140);
 
-  --sand: oklch(0.78 0.05 75);
-  --clay: oklch(0.58 0.08 50);
-  --walnut: oklch(0.48 0.04 55);
+  --moss: oklch(0.45 0.08 145);
+  --mint: oklch(0.82 0.14 140);
 }
 
 @layer base {
@@ -86,35 +85,21 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
-    font-feature-settings: "ss01", "cv11";
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
 
-  h1, h2, h3, h4, h5 {
-    font-family: var(--font-display);
-    font-weight: 400;
-    letter-spacing: -0.02em;
+  ::selection {
+    background-color: color-mix(in oklab, var(--color-mint) 30%, transparent);
+    color: var(--color-foreground);
   }
 }
 
 @layer utilities {
   .font-display { font-family: var(--font-display); }
   .font-sans { font-family: var(--font-sans); }
+  .font-mono { font-family: var(--font-mono); }
 
   .text-balance { text-wrap: balance; }
   .text-pretty { text-wrap: pretty; }
-
-  .grain {
-    position: relative;
-  }
-  .grain::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0.05;
-    mix-blend-mode: multiply;
-    background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
-  }
 }
