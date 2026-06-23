@@ -253,10 +253,12 @@ function Home() {
                 ))}
               </ol>
               <a
-                href="#"
+                href={resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="mt-4 inline-flex items-baseline gap-1 text-sm font-medium text-foreground hover:text-mint"
               >
-                View full résumé <span aria-hidden>→</span>
+                View full résumé <span aria-hidden>↗</span>
               </a>
             </section>
 
