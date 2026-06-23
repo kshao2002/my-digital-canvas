@@ -3,9 +3,9 @@ import { createFileRoute } from "@tanstack/react-router";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact — Your Name" },
+      { title: "Contact — Kevin Shao" },
       { name: "description", content: "Say hello, ask a question, or send a postcard. The kettle is on." },
-      { property: "og:title", content: "Contact — Your Name" },
+      { property: "og:title", content: "Contact — Kevin Shao" },
       { property: "og:description", content: "Say hello, ask a question, or send a postcard. The kettle is on." },
     ],
     links: [{ rel: "canonical", href: "/contact" }],

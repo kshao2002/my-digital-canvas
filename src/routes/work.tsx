@@ -7,9 +7,9 @@ import photo4 from "@/assets/photo-4.jpg";
 export const Route = createFileRoute("/work")({
   head: () => ({
     meta: [
-      { title: "Work — Your Name" },
+      { title: "Work — Kevin Shao" },
       { name: "description", content: "Selected professional projects and an ongoing photography journal." },
-      { property: "og:title", content: "Work — Your Name" },
+      { property: "og:title", content: "Work — Kevin Shao" },
       { property: "og:description", content: "Selected professional projects and an ongoing photography journal." },
     ],
     links: [{ rel: "canonical", href: "/work" }],

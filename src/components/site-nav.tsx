@@ -12,7 +12,7 @@ export function SiteNav() {
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
         <Link to="/" className="font-display text-lg tracking-tight">
-          <span className="text-foreground">your name</span>
+          <span className="text-foreground">kevin shao</span>
           <span className="text-muted-foreground">.</span>
         </Link>
         <nav className="flex items-center gap-7 text-sm">
