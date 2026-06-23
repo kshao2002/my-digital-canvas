@@ -103,7 +103,7 @@ function Home() {
 
     const update = () => {
       const trigger = NAV_HEIGHT + Math.round(window.innerHeight / 3);
-      let current = sections[0].id;
+      let current: string = sections[0].id;
       for (const { id } of sections) {
         const el = document.getElementById(id);
         if (el && el.getBoundingClientRect().top <= trigger) {
