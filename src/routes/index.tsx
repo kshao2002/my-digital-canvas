@@ -92,7 +92,7 @@ const socials = [
   { label: "GitHub", href: "#" },
   { label: "LinkedIn", href: "#" },
   { label: "Instagram", href: "#" },
-  { label: "Email", href: "mailto:hello@example.com" },
+  { label: "Email", href: "mailto:kshao2002@gmail.com" },
 ];
 
 function Home() {
@@ -321,10 +321,10 @@ function Home() {
                 enquiries, and the occasional kind note.
               </p>
               <a
-                href="mailto:hello@example.com"
+                href="mailto:kshao2002@gmail.com"
                 className="mt-6 inline-flex items-center gap-2 border-b border-mint/40 pb-1 text-base font-medium text-foreground hover:border-mint hover:text-mint"
               >
-                hello@example.com <span aria-hidden>→</span>
+                kshao2002@gmail.com <span aria-hidden>→</span>
               </a>
 
               <footer className="mt-24 text-xs text-muted-foreground">
