@@ -232,7 +232,7 @@ function Home() {
                 {experience.map((job) => (
                   <li key={job.role + job.org} className="mb-10">
                     <div className="group relative grid pb-1 transition-all sm:grid-cols-8 sm:gap-8 md:gap-4 lg:hover:!opacity-100 lg:group-hover/list:opacity-50">
-                      <div className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-card/60 lg:group-hover:shadow-[inset_0_1px_0_0_oklch(0.36_0.04_145)]" />
+                      <div className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-card/60 lg:group-hover:shadow-[inset_0_1px_0_0_oklch(0.86_0.022_110)]" />
                       <header className="z-10 mb-2 mt-1 text-xs font-mono uppercase tracking-wide text-muted-foreground sm:col-span-2">
                         {job.period}
                       </header>
@@ -363,7 +363,7 @@ function CursorGlow() {
       aria-hidden
       className="pointer-events-none fixed inset-0 z-30 transition duration-300"
       style={{
-        background: `radial-gradient(600px circle at ${pos.x}px ${pos.y}px, oklch(0.82 0.14 140 / 0.06), transparent 40%)`,
+        background: `radial-gradient(600px circle at ${pos.x}px ${pos.y}px, oklch(0.35 0.10 145 / 0.04), transparent 40%)`,
       }}
     />
   );

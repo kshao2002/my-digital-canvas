@@ -4,14 +4,14 @@ import photo2 from "@/assets/photo-2.jpg";
 import photo3 from "@/assets/photo-3.jpg";
 import photo4 from "@/assets/photo-4.jpg";
 
-export const Route = createFileRoute("/photos")({
+export const Route = createFileRoute("/portfolio")({
   head: () => ({
     meta: [
-      { title: "Photos — Kevin Shao" },
+      { title: "Portfolio — Kevin Shao" },
       { name: "description", content: "Photography and life moments." },
-      { property: "og:title", content: "Photos — Kevin Shao" },
+      { property: "og:title", content: "Portfolio — Kevin Shao" },
     ],
-    links: [{ rel: "canonical", href: "/photos" }],
+    links: [{ rel: "canonical", href: "/portfolio" }],
   }),
   component: PhotosPage,
 });
@@ -32,7 +32,7 @@ function PhotosPage() {
     <div className="mx-auto max-w-screen-xl px-6 py-16 md:px-12 lg:px-24">
       <div className="mb-12">
         <h1 className="text-4xl font-medium tracking-tight text-foreground sm:text-5xl">
-          Photos
+          Portfolio
         </h1>
         <p className="mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
           An ongoing diary of light, places, and ordinary moments. Mostly film.
