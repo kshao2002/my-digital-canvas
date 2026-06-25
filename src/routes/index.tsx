@@ -202,21 +202,14 @@ function Home() {
               <SectionHeader title="About" />
               <div className="space-y-4 text-base leading-relaxed text-muted-foreground">
                 <p>
-                  I'm a <span className="text-foreground">[your role]</span> based
-                  in <span className="text-foreground">[city]</span>. I care about
-                  the small details — the spacing, the timing, the words on the
-                  button. The web at its best feels like someone left a light on.
+                  I've always been drawn to understanding how things work. That curiosity has pulled me through consulting, strategy, finance, and healthcare, each environment adding a layer to how I see the world.
                 </p>
                 <p>
-                  These days I spend my time on{" "}
-                  <span className="text-foreground">[what you're working on]</span>
-                  , and outside of that I shoot a lot of film, read more than I
-                  finish, and walk too much.
+                  These days I'm paying close attention to AI and how organizations are actually adopting it. My honest belief is that the technology is only as good as the thinking behind it, and most of the interesting problems right now live in that gap.
                 </p>
                 <p>
-                  This site is a quiet place to keep notes, work, and a few
-                  pictures. Replace this paragraph with your own — make it sound
-                  like you on a good day.
+                  I'm an avid traveler, an amateur photographer, and somewhere in the middle of three books at once. If something here resonates, let's{" "}
+                  <a href="#contact" className="text-foreground hover:text-mint transition-colors">connect</a>.
                 </p>
               </div>
             </section>
