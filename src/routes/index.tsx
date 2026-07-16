@@ -1,12 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
-import resumeAsset from "@/assets/resume.pdf.asset.json";
+import { useState } from "react";
 import headshotAsset from "@/assets/headshot.jpeg.asset.json";
 import photo1 from "@/assets/photo-1.jpg";
 import photo2 from "@/assets/photo-2.jpg";
 import photo3 from "@/assets/photo-3.jpg";
 import photo4 from "@/assets/photo-4.jpg";
 
-const resumeUrl = resumeAsset.url;
 const headshotUrl = headshotAsset.url;
 
 export const Route = createFileRoute("/")({
@@ -48,38 +47,58 @@ const stripPhotos: Interlude[] = [
   { place: "Chefchaouen, MA", camera: "Fujifilm X-T30 III" },
   { place: "Taipei, TW", camera: "Fujifilm X-T30 III" },
   { place: "Tokyo, JP", camera: "Fujifilm X-T30 III" },
+  { place: "Seoul, KR", camera: "Fujifilm X-T30 III" },
+  { place: "Bangkok, TH", camera: "Fujifilm X-T30 III" },
 ];
 
+// tagline: quick one-liner shown on the collapsed row (in your voice — fill in over time).
+// more: lines revealed when the row is expanded. Rows with an empty `more` aren't clickable.
 const places = [
   {
     period: "2002 — 2020",
     city: "Plano, TX",
     detail: "",
     tagline: "",
+    more: [],
   },
   {
     period: "2020 — May 2025",
     city: "Boston, MA",
     detail: "Northeastern · BCG · Huntington Strategy Group · PwC · CareWallet · Stax",
     tagline: "",
+    more: [
+      "2020 — 2025 · Northeastern University",
+      "Jan — Jul 2022 · Digital health knowledge intern — BCG",
+      "2022 · Co-founded Huntington Strategy Group — pro bono strategy for local nonprofits",
+      "Jan — Jun 2023 · Management consultant intern — PwC",
+      "Sep 2023 — Jun 2024 · Director of growth strategy — CareWallet",
+      "Jul — Dec 2024 · Associate intern — Stax",
+    ],
   },
   {
     period: "May — Jul 2025",
     city: "Asia",
     detail: "Japan · South Korea · Indonesia · China · Thailand",
     tagline: "",
+    more: [],
   },
   {
     period: "Aug 2025 —",
     city: "Arlington, VA",
     detail: "Capital One",
     tagline: "",
+    more: [
+      "Aug 2025 — · Business analyst, Mainstreet customer management strategy — Capital One",
+    ],
   },
   {
     period: "Aug 2026 — ?",
     city: "Taipei",
     detail: "",
     tagline: "",
+    more: [
+      "The plan: build in public, and find the people thinking hardest about AI in Asia.",
+    ],
   },
 ];
 
@@ -140,6 +159,7 @@ function Home() {
       <Interests />
       <Interlude photo={photoPool[2]} caption={interludes[2]} />
       <Contact />
+      <Interlude photo={photoPool[3]} caption={interludes[3]} />
       <SiteFooter />
     </div>
   );
@@ -224,40 +244,99 @@ function Experience() {
       <SectionHeader eyebrow="03 / Where I've been" title="A chronology of places." />
       <ol className="group/list mt-10 max-w-3xl">
         {places.map((place) => (
-          <li key={place.city} className="border-b border-border/60 last:border-b-0">
-            <div className="group relative grid py-6 transition-all sm:grid-cols-8 sm:gap-8 md:gap-4 lg:hover:!opacity-100 lg:group-hover/list:opacity-50">
-              <div className="absolute -inset-x-4 inset-y-1 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-card/60" />
-              <header className="z-10 mb-1 mt-0.5 font-mono text-xs uppercase tracking-wide text-muted-foreground sm:col-span-2">
-                {place.period}
-              </header>
-              <div className="z-10 sm:col-span-6">
-                <h3 className="font-medium leading-snug text-foreground">
-                  {place.city}
-                </h3>
-                {place.detail && (
-                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-                    {place.detail}
-                  </p>
-                )}
-                {place.tagline && (
-                  <p className="mt-1.5 text-sm italic leading-relaxed text-moss">
-                    {place.tagline}
-                  </p>
-                )}
-              </div>
-            </div>
-          </li>
+          <PlaceRow key={place.city} place={place} />
         ))}
       </ol>
-      <a
-        href={resumeUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="mt-6 inline-flex items-baseline gap-1 text-sm font-medium text-foreground hover:text-mint"
-      >
-        View full résumé <span aria-hidden>↗</span>
-      </a>
     </section>
+  );
+}
+
+function PlaceRow({ place }: { place: (typeof places)[number] }) {
+  const [open, setOpen] = useState(false);
+  const expandable = place.more.length > 0;
+  const rowId = `place-${place.city.toLowerCase().replace(/[^a-z]+/g, "-")}`;
+
+  const summary = (
+    <>
+      <header className="z-10 mb-1 mt-0.5 text-left font-mono text-xs uppercase tracking-wide text-muted-foreground sm:col-span-2">
+        {place.period}
+      </header>
+      <div className="z-10 text-left sm:col-span-6">
+        <h3 className="flex items-baseline justify-between gap-4 font-medium leading-snug text-foreground">
+          {place.city}
+          {expandable && (
+            <span
+              aria-hidden
+              className={
+                "shrink-0 font-mono text-sm text-muted-foreground transition-transform duration-300 " +
+                (open ? "rotate-45" : "")
+              }
+            >
+              +
+            </span>
+          )}
+        </h3>
+        {place.detail && (
+          <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+            {place.detail}
+          </p>
+        )}
+        {place.tagline && (
+          <p className="mt-1.5 text-sm italic leading-relaxed text-moss">
+            {place.tagline}
+          </p>
+        )}
+      </div>
+    </>
+  );
+
+  return (
+    <li className="border-b border-border/60 last:border-b-0">
+      {expandable ? (
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls={rowId}
+          onClick={() => setOpen((v) => !v)}
+          className="group relative grid w-full cursor-pointer py-6 transition-all sm:grid-cols-8 sm:gap-8 md:gap-4 lg:hover:!opacity-100 lg:group-hover/list:opacity-50"
+        >
+          <div className="absolute -inset-x-4 inset-y-1 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-card/60" />
+          {summary}
+        </button>
+      ) : (
+        <div className="group relative grid py-6 transition-all sm:grid-cols-8 sm:gap-8 md:gap-4 lg:hover:!opacity-100 lg:group-hover/list:opacity-50">
+          <div className="absolute -inset-x-4 inset-y-1 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-card/60" />
+          {summary}
+        </div>
+      )}
+      {expandable && (
+        <div
+          id={rowId}
+          className={
+            "grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none " +
+            (open ? "grid-rows-[1fr]" : "grid-rows-[0fr]")
+          }
+        >
+          <div className="overflow-hidden">
+            <ul className="grid pb-6 sm:grid-cols-8 sm:gap-8 md:gap-4">
+              <li aria-hidden className="hidden sm:col-span-2 sm:block" />
+              <li className="sm:col-span-6">
+                <ul className="space-y-2 border-l border-border/60 pl-4">
+                  {place.more.map((line) => (
+                    <li
+                      key={line}
+                      className="text-sm leading-relaxed text-muted-foreground"
+                    >
+                      {line}
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </div>
+      )}
+    </li>
   );
 }
 
@@ -304,7 +383,7 @@ function Projects() {
 function PhotoStrip() {
   return (
     <section className="mx-auto max-w-screen-xl px-6 py-10 md:px-12 md:py-14 lg:px-24">
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
         {stripPhotos.map((cap, i) => (
           <figure
             key={cap.place + i}
@@ -398,14 +477,6 @@ function Contact() {
           className="text-muted-foreground transition-colors hover:text-foreground"
         >
           LinkedIn ↗
-        </a>
-        <a
-          href={resumeUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-muted-foreground transition-colors hover:text-foreground"
-        >
-          Résumé ↗
         </a>
       </div>
     </section>
