@@ -1,7 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
 import resumeAsset from "@/assets/resume.pdf.asset.json";
 import headshotAsset from "@/assets/headshot.jpeg.asset.json";
+import photo1 from "@/assets/photo-1.jpg";
+import photo2 from "@/assets/photo-2.jpg";
+import photo3 from "@/assets/photo-3.jpg";
+import photo4 from "@/assets/photo-4.jpg";
 
 const resumeUrl = resumeAsset.url;
 const headshotUrl = headshotAsset.url;
@@ -10,20 +13,42 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Kevin Shao" },
-      { name: "description", content: "Kevin Shao — personal site. Work, photography, and the things I'm thinking about." },
-      { property: "og:title", content: "Kevin Shao" },
-      { property: "og:description", content: "Kevin Shao — personal site. Work, photography, and the things I'm thinking about." },
+      {
+        name: "description",
+        content:
+          "Kevin Shao — strategy and AI. Capital One; formerly BCG, PwC, Stax, CareWallet. Photographer, traveler, reader.",
+      },
+      { property: "og:title", content: "Kevin Shao — Strategy & AI" },
+      {
+        property: "og:description",
+        content:
+          "Strategy and AI. Capital One; formerly BCG, PwC, Stax, CareWallet. Photographer, traveler, reader.",
+      },
     ],
     links: [{ rel: "canonical", href: "/" }],
   }),
   component: Home,
 });
 
-const sections = [
-  { id: "about", label: "About" },
-  { id: "experience", label: "Experience" },
-  { id: "projects", label: "Projects" },
-] as const;
+// Pool of travel landscapes — cycle these into the interludes and strip.
+// Swap/extend the array as more photos are added to src/assets/.
+const photoPool = [photo1, photo2, photo3, photo4];
+
+type Interlude = { place: string; camera: string };
+
+const interludes: Interlude[] = [
+  { place: "Lago di Braies, IT", camera: "Fujifilm X-T30 III" },
+  { place: "Lisbon, PT", camera: "Fujifilm X-T30 III" },
+  { place: "Dolomites, IT", camera: "Fujifilm X-T30 III" },
+  { place: "Erg Chebbi, MA", camera: "Fujifilm X-T30 III" },
+];
+
+const stripPhotos: Interlude[] = [
+  { place: "Porto, PT", camera: "Fujifilm X-T30 III" },
+  { place: "Chefchaouen, MA", camera: "Fujifilm X-T30 III" },
+  { place: "Taipei, TW", camera: "Fujifilm X-T30 III" },
+  { place: "Tokyo, JP", camera: "Fujifilm X-T30 III" },
+];
 
 const experience = [
   {
@@ -70,294 +95,360 @@ const experience = [
 
 const projects = [
   {
-    title: "Project one",
-    blurb: "One sentence on what it is and why it mattered.",
-    stack: ["Stack", "Stack", "Stack"],
-    href: "#",
+    title: "This website",
+    blurb:
+      "A vibe-coded personal site — the real project is developing design taste through AI iteration. Every section is a small experiment: prompt, react, refine, ship.",
+    stack: ["TanStack Start", "Tailwind", "Lovable"],
+    href: "https://github.com/kevin-shao",
+    hrefLabel: "GitHub",
   },
   {
-    title: "Project two",
-    blurb: "Replace with a real project — link the case study or the live site.",
-    stack: ["Stack", "Stack"],
+    title: "Huntington Strategy Group",
+    blurb:
+      "[PLACEHOLDER — add a 1–2 sentence description of what HSG does, your role, and one or two outcomes worth mentioning.]",
+    stack: ["Strategy", "Consulting"],
     href: "#",
-  },
-  {
-    title: "Project three",
-    blurb: "A photography series, a side project, anything you'd want a stranger to see first.",
-    stack: ["Stack", "Stack", "Stack"],
-    href: "#",
+    hrefLabel: "Link",
   },
 ];
 
-const socials = [
-  { label: "LinkedIn", href: "https://linkedin.com/in/kevin-shao" },
-  { label: "Résumé", href: resumeUrl },
-  { label: "Email", href: "mailto:kshao2002@gmail.com" },
+const reading = [
+  {
+    title: "The Power of Now",
+    author: "Eckhart Tolle",
+    note: "A reminder to stay present rather than getting lost in what's next.",
+  },
+  {
+    title: "The Squiggly Career",
+    author: "Helen Tupper & Sarah Ellis",
+    note: "Reframed how I think about career growth. Skills compound in ways titles don't.",
+  },
+  {
+    title: "Greenlights",
+    author: "Matthew McConaughey",
+    note: "What looks like an obstacle usually has a green light in it if you're looking for one.",
+  },
+];
+
+const intoList = [
+  "Travel — 13 countries in the past two years",
+  "Photography — Fujifilm X-T30 III, mostly slow walks",
+  "Sustainable fashion — designer resale as a hobby-sport",
+  "Poker — 2/5 and 5/10, treating decisions like bets",
+  "Sports — heartbroken Mavs fan; deep into football and soccer",
 ];
 
 function Home() {
-  const [active, setActive] = useState<string>("about");
-
-  useEffect(() => {
-    const NAV_HEIGHT = 57;
-
-    const update = () => {
-      const trigger = NAV_HEIGHT + Math.round(window.innerHeight / 3);
-      let current: string = sections[0].id;
-      for (const { id } of sections) {
-        const el = document.getElementById(id);
-        if (el && el.getBoundingClientRect().top <= trigger) {
-          current = id;
-        }
-      }
-      setActive(current);
-    };
-
-    window.addEventListener("scroll", update, { passive: true });
-    update();
-    return () => window.removeEventListener("scroll", update);
-  }, []);
-
   return (
-    <div className="min-h-screen bg-background text-foreground selection:bg-mint/30">
-      {/* Ambient cursor glow */}
-      <CursorGlow />
-
-      <div className="mx-auto max-w-screen-xl px-6 md:px-12 lg:px-24 py-12 md:py-0">
-        <div className="lg:flex lg:justify-between lg:gap-4">
-          {/* Sticky left */}
-          <header className="lg:sticky lg:top-[57px] lg:flex lg:max-h-[calc(100vh-57px)] lg:w-1/2 lg:flex-col lg:justify-between lg:py-24">
-            <div>
-              <img
-                src={headshotUrl}
-                alt="Portrait of Kevin Shao"
-                className="mb-6 h-24 w-24 rounded-full object-cover ring-1 ring-border sm:h-28 sm:w-28"
-              />
-              <h1 className="text-4xl font-medium tracking-tight text-foreground sm:text-5xl">
-                Kevin Shao
-              </h1>
-              <h2 className="mt-3 text-lg font-light tracking-tight text-foreground/90 sm:text-xl">
-                Building thoughtful things on the internet.
-              </h2>
-              <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
-                A short tagline about what you do, who you work with, and the
-                kind of work you're drawn to. Edit anytime.
-              </p>
-
-              <nav className="nav hidden lg:block" aria-label="In-page jump links">
-                <ul className="mt-16 w-max">
-                  {sections.map((s) => (
-                    <li key={s.id}>
-                      <a
-                        href={`#${s.id}`}
-                        className="group flex items-center py-3"
-                      >
-                        <span
-                          className={
-                            "mr-4 h-px transition-all motion-reduce:transition-none " +
-                            (active === s.id
-                              ? "w-16 bg-foreground"
-                              : "w-8 bg-muted-foreground/50 group-hover:w-16 group-hover:bg-foreground")
-                          }
-                        />
-                        <span
-                          className={
-                            "text-xs font-medium uppercase tracking-[0.18em] transition-colors " +
-                            (active === s.id
-                              ? "text-foreground"
-                              : "text-muted-foreground group-hover:text-foreground")
-                          }
-                        >
-                          {s.label}
-                        </span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-            </div>
-
-            <ul className="mt-12 flex items-center gap-5 text-sm text-muted-foreground">
-              {socials.map((s) => (
-                <li key={s.label}>
-                  <a
-                    href={s.href}
-                    className="transition-colors hover:text-foreground"
-                  >
-                    {s.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </header>
-
-          {/* Scrolling right */}
-          <main id="content" className="pt-24 lg:w-1/2 lg:py-24">
-            {/* About */}
-            <section
-              id="about"
-              aria-label="About me"
-              className="mb-24 scroll-mt-16 md:mb-28 lg:mb-36 lg:scroll-mt-24"
-            >
-              <SectionHeader title="About" />
-              <div className="space-y-4 text-base leading-relaxed text-muted-foreground">
-                <p>
-                  I've always been drawn to understanding how things work. That curiosity has pulled me through consulting, strategy, finance, and healthcare, each environment adding a layer to how I see the world.
-                </p>
-                <p>
-                  These days I'm paying close attention to AI and how organizations are actually adopting it. My honest belief is that the technology is only as good as the thinking behind it, and most of the interesting problems right now live in that gap.
-                </p>
-                <p>
-                  I'm an avid traveler, an amateur photographer, and somewhere in the middle of three books at once. If something here resonates, let's{" "}
-                  <a href="#contact" className="text-foreground hover:text-mint transition-colors">connect</a>.
-                </p>
-              </div>
-            </section>
-
-            {/* Experience */}
-            <section
-              id="experience"
-              aria-label="Where I've worked"
-              className="mb-24 scroll-mt-16 md:mb-28 lg:mb-36 lg:scroll-mt-24"
-            >
-              <SectionHeader title="Experience" />
-              <ol className="group/list">
-                {experience.map((job) => (
-                  <li key={job.role + job.org} className="mb-10">
-                    <div className="group relative grid pb-1 transition-all sm:grid-cols-8 sm:gap-8 md:gap-4 lg:hover:!opacity-100 lg:group-hover/list:opacity-50">
-                      <div className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-card/60 lg:group-hover:shadow-[inset_0_1px_0_0_oklch(0.86_0.022_110)]" />
-                      <header className="z-10 mb-2 mt-1 text-xs font-mono uppercase tracking-wide text-muted-foreground sm:col-span-2">
-                        {job.period}
-                      </header>
-                      <div className="z-10 sm:col-span-6">
-                        <h3 className="font-medium leading-snug text-foreground">
-                          <span>
-                            {job.role}{" "}
-                            <span className="text-muted-foreground">·</span>{" "}
-                            <span className="text-foreground/80">{job.org}</span>
-                          </span>
-                        </h3>
-                        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                          {job.blurb}
-                        </p>
-                        <ul className="mt-3 flex flex-wrap gap-1.5">
-                          {job.tags.map((t) => (
-                            <li key={t}>
-                              <span className="inline-flex items-center rounded-full bg-mint/10 px-3 py-1 text-xs font-mono text-mint">
-                                {t}
-                              </span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-              <a
-                href={resumeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-4 inline-flex items-baseline gap-1 text-sm font-medium text-foreground hover:text-mint"
-              >
-                View full résumé <span aria-hidden>↗</span>
-              </a>
-            </section>
-
-            {/* Projects */}
-            <section
-              id="projects"
-              aria-label="Selected projects"
-              className="mb-24 scroll-mt-16 md:mb-28 lg:mb-36 lg:scroll-mt-24"
-            >
-              <SectionHeader title="Projects" />
-              <ul className="group/list">
-                {projects.map((p) => (
-                  <li key={p.title} className="mb-10">
-                    <div className="group relative grid gap-4 pb-1 transition-all sm:grid-cols-8 sm:gap-8 md:gap-4 lg:hover:!opacity-100 lg:group-hover/list:opacity-50">
-                      <div className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-card/60" />
-                      <div className="z-10 sm:order-2 sm:col-span-6">
-                        <h3>
-                          <a
-                            href={p.href}
-                            className="inline-flex items-baseline font-medium leading-tight text-foreground hover:text-mint focus-visible:text-mint"
-                          >
-                            <span>
-                              {p.title}{" "}
-                              <span aria-hidden className="inline-block transition-transform group-hover:translate-x-0.5">
-                                ↗
-                              </span>
-                            </span>
-                          </a>
-                        </h3>
-                        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                          {p.blurb}
-                        </p>
-                        <ul className="mt-3 flex flex-wrap gap-1.5">
-                          {p.stack.map((s) => (
-                            <li key={s}>
-                              <span className="inline-flex items-center rounded-full bg-mint/10 px-3 py-1 text-xs font-mono text-mint">
-                                {s}
-                              </span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                      <div className="z-10 sm:order-1 sm:col-span-2 sm:translate-y-1">
-                        <div className="aspect-video rounded border border-border bg-card/60" />
-                      </div>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </section>
-
-            <footer className="mb-16 text-xs text-muted-foreground">
-              <p>
-                Built quietly in {new Date().getFullYear()}. Set in Inter Tight
-                and JetBrains Mono.
-              </p>
-            </footer>
-          </main>
-        </div>
-      </div>
+    <div id="top" className="bg-background text-foreground selection:bg-mint/30">
+      <Hero />
+      <Interlude photo={photoPool[0]} caption={interludes[0]} />
+      <Experience />
+      <Interlude photo={photoPool[1]} caption={interludes[1]} />
+      <Projects />
+      <PhotoStrip />
+      <Interests />
+      <Interlude photo={photoPool[2]} caption={interludes[2]} />
+      <Contact />
+      <SiteFooter />
     </div>
   );
 }
 
-function SectionHeader({ title }: { title: string }) {
+/* ---------- Hero ---------- */
+
+function Hero() {
   return (
-    <>
-      <div className="sticky top-0 z-20 -mx-6 mb-4 w-screen bg-background/85 px-6 py-5 backdrop-blur md:-mx-12 md:px-12 lg:sr-only lg:relative lg:top-auto lg:mx-auto lg:w-full lg:px-0 lg:py-0 lg:opacity-0">
-        <h2 className="text-sm font-medium uppercase tracking-[0.2em] text-foreground">
-          {title}
-        </h2>
+    <section className="mx-auto max-w-screen-xl px-6 pb-16 pt-16 md:px-12 md:pb-24 md:pt-24 lg:px-24">
+      <div className="grid gap-10 lg:grid-cols-[auto_1fr] lg:gap-14">
+        <img
+          src={headshotUrl}
+          alt="Portrait of Kevin Shao"
+          className="h-24 w-24 rounded-full object-cover ring-1 ring-border sm:h-28 sm:w-28 lg:h-32 lg:w-32"
+        />
+        <div className="max-w-3xl">
+          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
+            <span aria-hidden className="mr-2 text-foreground">●</span>
+            Kevin Shao — Strategy &amp; AI
+          </p>
+
+          <h1 className="mt-6 font-serif text-3xl font-normal leading-[1.15] tracking-tight text-foreground text-balance sm:text-4xl md:text-5xl lg:text-[3.4rem]">
+            The fastest way to understand what's coming is to move toward it.
+            So I'm taking my strategy training to Taiwan — to build at the
+            frontier of AI.
+          </h1>
+
+          <p className="mt-8 max-w-2xl text-base leading-relaxed text-muted-foreground">
+            Currently a business analyst at Capital One. Previously BCG, PwC,
+            Stax, and CareWallet. Off the clock: photographer, traveler, and
+            somewhere in the middle of three books.
+          </p>
+
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
+            <a
+              href="#experience"
+              className="group inline-flex items-center gap-1.5 text-foreground transition-colors hover:text-mint"
+            >
+              Experience
+              <span aria-hidden className="transition-transform group-hover:translate-y-0.5">↓</span>
+            </a>
+            <a
+              href="mailto:kshao2002@gmail.com"
+              className="group inline-flex items-center gap-1.5 text-foreground transition-colors hover:text-mint"
+            >
+              Say hello
+              <span aria-hidden className="transition-transform group-hover:translate-x-0.5">→</span>
+            </a>
+          </div>
+        </div>
       </div>
-      <h2 className="sr-only lg:not-sr-only lg:mb-6 lg:text-sm lg:font-medium lg:uppercase lg:tracking-[0.2em] lg:text-foreground">
-        {title}
-      </h2>
-    </>
+    </section>
   );
 }
 
-function CursorGlow() {
-  const [pos, setPos] = useState<{ x: number; y: number } | null>(null);
+/* ---------- Interlude (single wide photo) ---------- */
 
-  useEffect(() => {
-    if (window.matchMedia("(pointer: coarse)").matches) return;
-    const onMove = (e: MouseEvent) => setPos({ x: e.clientX, y: e.clientY });
-    window.addEventListener("mousemove", onMove);
-    return () => window.removeEventListener("mousemove", onMove);
-  }, []);
-
-  if (!pos) return null;
+function Interlude({ photo, caption }: { photo: string; caption: Interlude }) {
   return (
-    <div
-      aria-hidden
-      className="pointer-events-none fixed inset-0 z-30 transition duration-300"
-      style={{
-        background: `radial-gradient(600px circle at ${pos.x}px ${pos.y}px, oklch(0.35 0.10 145 / 0.04), transparent 40%)`,
-      }}
-    />
+    <section aria-hidden="false" className="mx-auto max-w-screen-xl px-6 py-10 md:px-12 md:py-16 lg:px-24">
+      <figure className="relative overflow-hidden rounded-sm bg-card">
+        <img
+          src={photo}
+          alt=""
+          loading="lazy"
+          className="block h-[42vh] max-h-[560px] min-h-[280px] w-full object-cover md:h-[52vh]"
+        />
+        <figcaption className="pointer-events-none absolute bottom-3 left-3 rounded-sm bg-foreground/85 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-background md:bottom-4 md:left-4 md:text-[11px]">
+          {caption.place} — {caption.camera}
+        </figcaption>
+      </figure>
+    </section>
+  );
+}
+
+/* ---------- Experience ---------- */
+
+function Experience() {
+  return (
+    <section id="experience" className="mx-auto max-w-screen-xl scroll-mt-20 px-6 py-16 md:px-12 md:py-24 lg:px-24">
+      <SectionHeader eyebrow="03 / Experience" title="Where I've spent time." />
+      <ol className="group/list mt-10 max-w-3xl">
+        {experience.map((job) => (
+          <li key={job.role + job.org} className="mb-10">
+            <div className="group relative grid pb-1 transition-all sm:grid-cols-8 sm:gap-8 md:gap-4 lg:hover:!opacity-100 lg:group-hover/list:opacity-50">
+              <div className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-card/60 lg:group-hover:shadow-[inset_0_1px_0_0_oklch(0.86_0.022_110)]" />
+              <header className="z-10 mb-2 mt-1 font-mono text-xs uppercase tracking-wide text-muted-foreground sm:col-span-2">
+                {job.period}
+              </header>
+              <div className="z-10 sm:col-span-6">
+                <h3 className="font-medium leading-snug text-foreground">
+                  {job.role} <span className="text-muted-foreground">·</span>{" "}
+                  <span className="text-foreground/80">{job.org}</span>
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  {job.blurb}
+                </p>
+                <ul className="mt-3 flex flex-wrap gap-1.5">
+                  {job.tags.map((t) => (
+                    <li key={t}>
+                      <span className="inline-flex items-center rounded-full bg-mint/10 px-3 py-1 font-mono text-xs text-mint">
+                        {t}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <a
+        href={resumeUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mt-4 inline-flex items-baseline gap-1 text-sm font-medium text-foreground hover:text-mint"
+      >
+        View full résumé <span aria-hidden>↗</span>
+      </a>
+    </section>
+  );
+}
+
+/* ---------- Projects ---------- */
+
+function Projects() {
+  return (
+    <section id="projects" className="mx-auto max-w-screen-xl scroll-mt-20 px-6 py-16 md:px-12 md:py-24 lg:px-24">
+      <SectionHeader eyebrow="04 / Projects" title="Two things worth pointing at." />
+      <ul className="mt-10 grid max-w-4xl gap-8 md:grid-cols-2">
+        {projects.map((p) => (
+          <li
+            key={p.title}
+            className="rounded-md border border-border/60 bg-card/40 p-6 transition-colors hover:bg-card/70"
+          >
+            <h3 className="font-medium text-foreground">{p.title}</h3>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{p.blurb}</p>
+            <ul className="mt-4 flex flex-wrap gap-1.5">
+              {p.stack.map((s) => (
+                <li key={s}>
+                  <span className="inline-flex items-center rounded-full bg-mint/10 px-2.5 py-0.5 font-mono text-[11px] text-mint">
+                    {s}
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <a
+              href={p.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-5 inline-flex items-baseline gap-1 text-sm font-medium text-foreground hover:text-mint"
+            >
+              {p.hrefLabel} <span aria-hidden>↗</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/* ---------- Photo strip (denser, 3–4 smaller images) ---------- */
+
+function PhotoStrip() {
+  return (
+    <section className="mx-auto max-w-screen-xl px-6 py-10 md:px-12 md:py-14 lg:px-24">
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+        {stripPhotos.map((cap, i) => (
+          <figure
+            key={cap.place + i}
+            className="relative overflow-hidden rounded-sm bg-card"
+          >
+            <img
+              src={photoPool[i % photoPool.length]}
+              alt=""
+              loading="lazy"
+              className="block aspect-[4/5] w-full object-cover"
+            />
+            <figcaption className="pointer-events-none absolute bottom-2 left-2 rounded-sm bg-foreground/85 px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em] text-background md:text-[10px]">
+              {cap.place} — {cap.camera}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/* ---------- Interests (compressed) ---------- */
+
+function Interests() {
+  return (
+    <section id="interests" className="mx-auto max-w-screen-xl scroll-mt-20 px-6 py-16 md:px-12 md:py-24 lg:px-24">
+      <SectionHeader eyebrow="05 / Interests" title="Off the clock." />
+
+      <div className="mt-10 grid max-w-4xl gap-12 md:grid-cols-2 md:gap-16">
+        <div>
+          <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+            Currently reading
+          </h3>
+          <ol className="mt-5 space-y-5">
+            {reading.map((b) => (
+              <li key={b.title} className="border-b border-border/40 pb-4 last:border-0">
+                <div className="flex items-baseline justify-between gap-4">
+                  <span className="font-medium text-foreground">{b.title}</span>
+                  <span className="shrink-0 font-mono text-[11px] text-muted-foreground/70">
+                    {b.author}
+                  </span>
+                </div>
+                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                  {b.note}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <div>
+          <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+            Into
+          </h3>
+          <ul className="mt-5 space-y-3 text-sm leading-relaxed text-muted-foreground">
+            {intoList.map((line) => (
+              <li key={line} className="flex gap-3">
+                <span aria-hidden className="mt-2 h-px w-4 shrink-0 bg-border" />
+                <span>{line}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- Contact ---------- */
+
+function Contact() {
+  return (
+    <section id="contact" className="mx-auto max-w-screen-xl scroll-mt-20 px-6 py-20 md:px-12 md:py-28 lg:px-24">
+      <SectionHeader eyebrow="06 / Contact" title="Let's talk." />
+      <p className="mt-8 max-w-3xl font-serif text-2xl font-normal leading-snug tracking-tight text-foreground text-balance sm:text-3xl md:text-[2.25rem]">
+        If any of this resonates — strategy, AI, a photo you'd like to place —
+        the inbox is open.
+      </p>
+
+      <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4 text-sm">
+        <a
+          href="mailto:kshao2002@gmail.com"
+          className="group inline-flex items-baseline gap-1.5 border-b border-mint/40 pb-0.5 text-base font-medium text-foreground transition-colors hover:border-mint hover:text-mint"
+        >
+          kshao2002@gmail.com <span aria-hidden>→</span>
+        </a>
+        <a
+          href="https://www.linkedin.com/in/kevin-shao/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-muted-foreground transition-colors hover:text-foreground"
+        >
+          LinkedIn ↗
+        </a>
+        <a
+          href={resumeUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-muted-foreground transition-colors hover:text-foreground"
+        >
+          Résumé ↗
+        </a>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- Footer ---------- */
+
+function SiteFooter() {
+  return (
+    <footer className="mx-auto max-w-screen-xl px-6 pb-16 pt-6 text-xs text-muted-foreground md:px-12 lg:px-24">
+      <p>
+        Built quietly in {new Date().getFullYear()}. Set in Inter Tight,
+        Fraunces, and JetBrains Mono.
+      </p>
+    </footer>
+  );
+}
+
+/* ---------- Section header ---------- */
+
+function SectionHeader({ eyebrow, title }: { eyebrow: string; title: string }) {
+  return (
+    <div className="max-w-3xl">
+      <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
+        {eyebrow}
+      </p>
+      <h2 className="mt-3 font-serif text-3xl font-normal leading-tight tracking-tight text-foreground text-balance sm:text-4xl">
+        {title}
+      </h2>
+    </div>
   );
 }

@@ -1,11 +1,10 @@
-import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 
 const links = [
-  { to: "/", label: "Home", exact: true },
-  { to: "/portfolio", label: "Portfolio", exact: false },
-  { to: "/interests", label: "Interests", exact: false },
-  { to: "/contact", label: "Contact", exact: false },
+  { href: "#experience", label: "Experience" },
+  { href: "#projects", label: "Projects" },
+  { href: "#interests", label: "Interests" },
+  { href: "#contact", label: "Contact" },
 ] as const;
 
 export function SiteNav() {
@@ -14,27 +13,31 @@ export function SiteNav() {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 border-b border-border/70 bg-background/90 backdrop-blur-md">
       <div className="mx-auto flex max-w-screen-xl items-center justify-between px-6 py-4 md:px-12 lg:px-24">
-        <Link
-          to="/"
+        <a
+          href="#top"
           onClick={() => setOpen(false)}
           className="text-sm font-medium tracking-tight text-foreground transition-colors hover:text-mint"
         >
           Kevin Shao
-        </Link>
+        </a>
 
         {/* Desktop nav */}
         <nav className="hidden items-center gap-7 text-sm md:flex">
           {links.map((l) => (
-            <Link
-              key={l.to}
-              to={l.to}
+            <a
+              key={l.href}
+              href={l.href}
               className="text-muted-foreground transition-colors hover:text-foreground"
-              activeOptions={{ exact: l.exact }}
-              activeProps={{ className: "text-foreground font-medium" }}
             >
               {l.label}
-            </Link>
+            </a>
           ))}
+          <a
+            href="mailto:kshao2002@gmail.com"
+            className="inline-flex items-center gap-1.5 rounded-full border border-foreground/70 px-3.5 py-1.5 text-xs font-medium tracking-tight text-foreground transition-colors hover:border-foreground hover:bg-foreground hover:text-background"
+          >
+            Say hello <span aria-hidden>→</span>
+          </a>
         </nav>
 
         {/* Hamburger */}
@@ -65,22 +68,27 @@ export function SiteNav() {
       {/* Mobile dropdown */}
       <div
         className={`overflow-hidden border-t border-border/70 bg-background/95 backdrop-blur-md transition-all duration-300 md:hidden ${
-          open ? "max-h-64 opacity-100" : "max-h-0 opacity-0"
+          open ? "max-h-80 opacity-100" : "max-h-0 opacity-0"
         }`}
       >
         <nav className="flex flex-col px-6 py-2">
           {links.map((l) => (
-            <Link
-              key={l.to}
-              to={l.to}
+            <a
+              key={l.href}
+              href={l.href}
               onClick={() => setOpen(false)}
-              className="border-b border-border/40 py-3.5 text-sm text-muted-foreground transition-colors last:border-0 hover:text-foreground"
-              activeOptions={{ exact: l.exact }}
-              activeProps={{ className: "text-foreground font-medium" }}
+              className="border-b border-border/40 py-3.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
             >
               {l.label}
-            </Link>
+            </a>
           ))}
+          <a
+            href="mailto:kshao2002@gmail.com"
+            onClick={() => setOpen(false)}
+            className="py-3.5 text-sm font-medium text-foreground"
+          >
+            Say hello →
+          </a>
         </nav>
       </div>
     </header>
