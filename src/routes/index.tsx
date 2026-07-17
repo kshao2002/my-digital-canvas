@@ -1,5 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
 import headshotAsset from "@/assets/headshot.jpeg.asset.json";
 import photo1 from "@/assets/photo-1.jpg";
 import photo2 from "@/assets/photo-2.jpg";
@@ -51,55 +50,19 @@ const stripPhotos: Interlude[] = [
   { place: "Bangkok, TH", camera: "Fujifilm X-T30 III" },
 ];
 
-// tagline: quick one-liner shown on the collapsed row (in your voice — fill in over time).
-// more: lines revealed when the row is expanded. Rows with an empty `more` aren't clickable.
-const places = [
-  {
-    period: "2002 — 2020",
-    city: "Plano, TX",
-    detail: "",
-    tagline: "",
-    more: [],
-  },
-  {
-    period: "2020 — May 2025",
-    city: "Boston, MA",
-    detail: "Northeastern · BCG · Huntington Strategy Group · PwC · CareWallet · Stax",
-    tagline: "",
-    more: [
-      "2020 — 2025 · Northeastern University",
-      "Jan — Jul 2022 · Digital health knowledge intern — BCG",
-      "2022 · Co-founded Huntington Strategy Group — pro bono strategy for local nonprofits",
-      "Jan — Jun 2023 · Management consultant intern — PwC",
-      "Sep 2023 — Jun 2024 · Director of growth strategy — CareWallet",
-      "Jul — Dec 2024 · Associate intern — Stax",
-    ],
-  },
-  {
-    period: "May — Jul 2025",
-    city: "Asia",
-    detail: "Japan · South Korea · Indonesia · China · Thailand",
-    tagline: "",
-    more: [],
-  },
-  {
-    period: "Aug 2025 —",
-    city: "Arlington, VA",
-    detail: "Capital One",
-    tagline: "",
-    more: [
-      "Aug 2025 — · Business analyst, Mainstreet customer management strategy — Capital One",
-    ],
-  },
-  {
-    period: "Aug 2026 — ?",
-    city: "Taipei",
-    detail: "",
-    tagline: "",
-    more: [
-      "The plan: build in public, and find the people thinking hardest about AI in Asia.",
-    ],
-  },
+// One moment per line, quick and casual — big and small get equal weight.
+const timeline = [
+  { date: "2002", note: "grew up in Plano, TX" },
+  { date: "aug 2020", note: "left Texas for Northeastern — Boston, MA" },
+  { date: "jan 2022", note: "first co-op — digital health at BCG" },
+  { date: "2022", note: "founded Huntington Strategy Group — strategy for local nonprofits" },
+  { date: "jan 2023", note: "consulting co-op at PwC" },
+  { date: "sep 2023", note: "growth strategy at CareWallet, a healthtech startup" },
+  { date: "jul 2024", note: "due diligence at Stax" },
+  { date: "may 2025", note: "graduated. left Boston" },
+  { date: "may — jul 2025", note: "backpacked Japan, South Korea, Indonesia, China, Thailand" },
+  { date: "aug 2025", note: "moved to Arlington, VA — business analyst at Capital One" },
+  { date: "aug 2026", note: "Taipei. no return date" },
 ];
 
 const projects = [
@@ -242,101 +205,22 @@ function Experience() {
   return (
     <section id="experience" className="mx-auto max-w-screen-xl scroll-mt-20 px-6 py-16 md:px-12 md:py-24 lg:px-24">
       <SectionHeader eyebrow="03 / Where I've been" title="A chronology of places." />
-      <ol className="group/list mt-10 max-w-3xl">
-        {places.map((place) => (
-          <PlaceRow key={place.city} place={place} />
+      <ol className="mt-10 max-w-3xl space-y-3">
+        {timeline.map((entry) => (
+          <li
+            key={entry.date + entry.note}
+            className="grid gap-x-8 sm:grid-cols-8"
+          >
+            <span className="font-mono text-xs leading-6 text-muted-foreground sm:col-span-2 sm:text-right">
+              {entry.date}
+            </span>
+            <span className="text-sm leading-6 text-foreground/90 sm:col-span-6">
+              {entry.note}
+            </span>
+          </li>
         ))}
       </ol>
     </section>
-  );
-}
-
-function PlaceRow({ place }: { place: (typeof places)[number] }) {
-  const [open, setOpen] = useState(false);
-  const expandable = place.more.length > 0;
-  const rowId = `place-${place.city.toLowerCase().replace(/[^a-z]+/g, "-")}`;
-
-  const summary = (
-    <>
-      <header className="z-10 mb-1 mt-0.5 text-left font-mono text-xs uppercase tracking-wide text-muted-foreground sm:col-span-2">
-        {place.period}
-      </header>
-      <div className="z-10 text-left sm:col-span-6">
-        <h3 className="flex items-baseline justify-between gap-4 font-medium leading-snug text-foreground">
-          {place.city}
-          {expandable && (
-            <span
-              aria-hidden
-              className={
-                "shrink-0 font-mono text-sm text-muted-foreground transition-transform duration-300 " +
-                (open ? "rotate-45" : "")
-              }
-            >
-              +
-            </span>
-          )}
-        </h3>
-        {place.detail && (
-          <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-            {place.detail}
-          </p>
-        )}
-        {place.tagline && (
-          <p className="mt-1.5 text-sm italic leading-relaxed text-moss">
-            {place.tagline}
-          </p>
-        )}
-      </div>
-    </>
-  );
-
-  return (
-    <li className="border-b border-border/60 last:border-b-0">
-      {expandable ? (
-        <button
-          type="button"
-          aria-expanded={open}
-          aria-controls={rowId}
-          onClick={() => setOpen((v) => !v)}
-          className="group relative grid w-full cursor-pointer py-6 transition-all sm:grid-cols-8 sm:gap-8 md:gap-4 lg:hover:!opacity-100 lg:group-hover/list:opacity-50"
-        >
-          <div className="absolute -inset-x-4 inset-y-1 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-card/60" />
-          {summary}
-        </button>
-      ) : (
-        <div className="group relative grid py-6 transition-all sm:grid-cols-8 sm:gap-8 md:gap-4 lg:hover:!opacity-100 lg:group-hover/list:opacity-50">
-          <div className="absolute -inset-x-4 inset-y-1 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-card/60" />
-          {summary}
-        </div>
-      )}
-      {expandable && (
-        <div
-          id={rowId}
-          className={
-            "grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none " +
-            (open ? "grid-rows-[1fr]" : "grid-rows-[0fr]")
-          }
-        >
-          <div className="overflow-hidden">
-            <ul className="grid pb-6 sm:grid-cols-8 sm:gap-8 md:gap-4">
-              <li aria-hidden className="hidden sm:col-span-2 sm:block" />
-              <li className="sm:col-span-6">
-                <ul className="space-y-2 border-l border-border/60 pl-4">
-                  {place.more.map((line) => (
-                    <li
-                      key={line}
-                      className="text-sm leading-relaxed text-muted-foreground"
-                    >
-                      {line}
-                    </li>
-                  ))}
-                </ul>
-              </li>
-            </ul>
-          </div>
-        </div>
-      )}
-    </li>
   );
 }
 
