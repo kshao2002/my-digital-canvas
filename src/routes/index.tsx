@@ -158,9 +158,8 @@ function Hero() {
           </p>
 
           <h1 className="mt-6 font-serif text-3xl font-normal leading-[1.15] tracking-tight text-foreground text-balance sm:text-4xl md:text-5xl lg:text-[3.4rem]">
-            The fastest way to understand what's coming is to move toward it.
-            So I'm taking my strategy training to Taiwan — to build at the
-            frontier of AI.
+            I'm moving to Taipei to bet on myself. No blueprint, no network,
+            no safety net.
           </h1>
 
           <p className="mt-8 max-w-2xl text-base leading-relaxed text-muted-foreground">
