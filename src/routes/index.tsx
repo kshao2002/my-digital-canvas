@@ -38,10 +38,28 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
-// Travel photos. Captions/tags intentionally omitted for now.
+// Travel photos with location + camera captions.
 // Four interludes woven between sections; the rest fill the 3×3 strip.
-const interludePhotos = [p01, p13, p09, p02];
-const stripPhotos = [p04, p03, p05, p06, p07, p08, p10, p11, p12];
+type Photo = { src: string; place: string; camera?: string };
+
+const interludePhotos: Photo[] = [
+  { src: p01, place: "Hvalfjarðarsveit, Iceland", camera: "Fujifilm X-T30 II" },
+  { src: p13, place: "San Juan, PR", camera: "Fujifilm X-T30 III" },
+  { src: p09, place: "Kyoto, Japan", camera: "iPhone" },
+  { src: p02, place: "Jökulsárlón, Iceland" },
+];
+
+const stripPhotos: Photo[] = [
+  { src: p04, place: "Kyoto, Japan" },
+  { src: p03, place: "Boston, MA" },
+  { src: p05, place: "Copenhagen, Denmark", camera: "Fujifilm X-T30 III" },
+  { src: p06, place: "Copenhagen, Denmark", camera: "Fujifilm X-T30 III" },
+  { src: p07, place: "Copenhagen, Denmark", camera: "Fujifilm X-T30 III" },
+  { src: p08, place: "Amsterdam" },
+  { src: p10, place: "Singapore", camera: "Canon G7X" },
+  { src: p11, place: "Singapore", camera: "Canon G7X" },
+  { src: p12, place: "San Juan, PR" },
+];
 
 // One moment per line, quick and casual — big and small get equal weight.
 const timeline = [
@@ -107,15 +125,15 @@ function Home() {
   return (
     <div id="top" className="bg-background text-foreground selection:bg-mint/30">
       <Hero />
-      <Interlude photo={interludePhotos[0]} />
+      <Interlude item={interludePhotos[0]} />
       <Experience />
-      <Interlude photo={interludePhotos[1]} />
+      <Interlude item={interludePhotos[1]} />
       <Projects />
       <PhotoStrip />
       <Interests />
-      <Interlude photo={interludePhotos[2]} />
+      <Interlude item={interludePhotos[2]} />
       <Contact />
-      <Interlude photo={interludePhotos[3]} />
+      <Interlude item={interludePhotos[3]} />
       <SiteFooter />
     </div>
   );
@@ -174,18 +192,37 @@ function Hero() {
 
 /* ---------- Interlude (single wide photo) ---------- */
 
-function Interlude({ photo }: { photo: string }) {
+function Interlude({ item }: { item: Photo }) {
   return (
     <section aria-hidden="false" className="mx-auto max-w-screen-xl px-6 py-10 md:px-12 md:py-16 lg:px-24">
-      <figure className="overflow-hidden rounded-sm bg-card">
+      <figure className="relative overflow-hidden rounded-sm bg-card">
         <img
-          src={photo}
+          src={item.src}
           alt=""
           loading="lazy"
           className="block h-[50vh] max-h-[672px] min-h-[336px] w-full object-cover md:h-[62vh]"
         />
+        <PhotoCaption item={item} size="lg" />
       </figure>
     </section>
+  );
+}
+
+function PhotoCaption({ item, size }: { item: Photo; size: "sm" | "lg" }) {
+  const text = item.camera ? `${item.place} — ${item.camera}` : item.place;
+  const pos =
+    size === "lg"
+      ? "bottom-3 left-3 px-2.5 py-1 text-[10px] md:bottom-4 md:left-4 md:text-[11px]"
+      : "bottom-2 left-2 px-2 py-0.5 text-[9px] md:text-[10px]";
+  return (
+    <figcaption
+      className={
+        "pointer-events-none absolute rounded-sm bg-foreground/85 font-mono uppercase tracking-[0.14em] text-background " +
+        pos
+      }
+    >
+      {text}
+    </figcaption>
   );
 }
 
@@ -258,14 +295,15 @@ function PhotoStrip() {
   return (
     <section className="mx-auto max-w-screen-xl px-6 py-10 md:px-12 md:py-14 lg:px-24">
       <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
-        {stripPhotos.map((photo, i) => (
-          <figure key={i} className="overflow-hidden rounded-sm bg-card">
+        {stripPhotos.map((item) => (
+          <figure key={item.src} className="relative overflow-hidden rounded-sm bg-card">
             <img
-              src={photo}
+              src={item.src}
               alt=""
               loading="lazy"
               className="block aspect-square w-full object-cover"
             />
+            <PhotoCaption item={item} size="sm" />
           </figure>
         ))}
       </div>
