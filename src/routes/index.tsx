@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
 import p01 from "@/assets/photos/p01.jpg";
 import p02 from "@/assets/photos/p02.jpg";
 import p03 from "@/assets/photos/p03.jpg";
@@ -61,27 +62,36 @@ const stripPhotos: Photo[] = [
   { src: p12, place: "San Juan, PR" },
 ];
 
-// One moment per line, quick and casual — big and small get equal weight.
-const timeline = [
-  { date: "jul 2002 — aug 2020", note: "grew up in Plano, TX" },
-  { date: "aug 2020", note: "left Texas for Northeastern University — Boston, MA. escaped the bubble" },
-  { date: "jul — aug 2021", note: "New York, NY. internship at Montefiore Hospital in the Bronx" },
-  { date: "sep 2021", note: "started a barista job at Caffe Bene, quit in a month" },
-  { date: "jan 2022", note: "first co-op at BCG on the digital health knowledge team" },
-  { date: "jul 2022", note: "London School of Economics summer session" },
-  { date: "oct 2022", note: "got the idea to start Huntington Strategy Group" },
-  { date: "jan 2023", note: "consulting co-op at PwC" },
-  { date: "sep 2023", note: "joined CareWallet, a healthtech startup, to lead growth. competed in a few startup competitions" },
-  { date: "jul 2024", note: "started 3rd co-op at Stax, still shooting for consulting" },
-  { date: "jan 2025", note: "solo traveled for the first time — London, Paris, Madrid, Barcelona, Seville" },
-  { date: "may 2025", note: "graduated. left Boston" },
-  { date: "may — jul 2025", note: "Japan, Singapore, Thailand, China, South Korea, Indonesia. never anywhere more than 2 weeks at a time" },
-  { date: "aug 2025", note: "moved to Arlington, VA to start corporate job at Capital One" },
-  { date: "nov 2025", note: "traveled to Iceland with 2 friends. unlocked new terrains" },
-  { date: "feb 2026", note: "Puerto Rico. vacation instead of travel for once" },
-  { date: "may 2026", note: "Berlin, Copenhagen, Amsterdam. realized there were infinite paths I could take, and I needn't succumb to path dependence" },
-  { date: "jul 2026", note: "put in my 2 weeks" },
-  { date: "aug 2026", note: "Taipei" },
+// Vertical timeline. tier "major" = a place (bigger dot); "minor" = something that
+// happened there (smaller dot). label = collapsed line; note = revealed on tap.
+// Short labels are first-pass placeholders — edit freely; flip a tier with one word.
+type TimelineEntry = {
+  date: string;
+  tier: "major" | "minor";
+  label: string;
+  note: string;
+};
+
+const timeline: TimelineEntry[] = [
+  { date: "jul 2002 — aug 2020", tier: "major", label: "Plano, TX", note: "grew up in Plano, TX" },
+  { date: "aug 2020", tier: "major", label: "Boston, MA", note: "left Texas for Northeastern University — Boston, MA. escaped the bubble" },
+  { date: "jul — aug 2021", tier: "major", label: "New York, NY", note: "New York, NY. internship at Montefiore Hospital in the Bronx" },
+  { date: "sep 2021", tier: "minor", label: "barista job", note: "started a barista job at Caffe Bene, quit in a month" },
+  { date: "jan 2022", tier: "minor", label: "BCG co-op", note: "first co-op at BCG on the digital health knowledge team" },
+  { date: "jul 2022", tier: "major", label: "London", note: "London School of Economics summer session" },
+  { date: "oct 2022", tier: "minor", label: "started HSG", note: "got the idea to start Huntington Strategy Group" },
+  { date: "jan 2023", tier: "minor", label: "PwC co-op", note: "consulting co-op at PwC" },
+  { date: "sep 2023", tier: "minor", label: "CareWallet", note: "joined CareWallet, a healthtech startup, to lead growth. competed in a few startup competitions" },
+  { date: "jul 2024", tier: "minor", label: "Stax co-op", note: "started 3rd co-op at Stax, still shooting for consulting" },
+  { date: "jan 2025", tier: "major", label: "Europe, solo", note: "solo traveled for the first time — London, Paris, Madrid, Barcelona, Seville" },
+  { date: "may 2025", tier: "minor", label: "graduated", note: "graduated. left Boston" },
+  { date: "may — jul 2025", tier: "major", label: "Asia", note: "Japan, Singapore, Thailand, China, South Korea, Indonesia. never anywhere more than 2 weeks at a time" },
+  { date: "aug 2025", tier: "major", label: "Arlington, VA", note: "moved to Arlington, VA to start corporate job at Capital One" },
+  { date: "nov 2025", tier: "major", label: "Iceland", note: "traveled to Iceland with 2 friends. unlocked new terrains" },
+  { date: "feb 2026", tier: "major", label: "Puerto Rico", note: "Puerto Rico. vacation instead of travel for once" },
+  { date: "may 2026", tier: "major", label: "Berlin · Copenhagen · Amsterdam", note: "Berlin, Copenhagen, Amsterdam. realized there were infinite paths I could take, and I needn't succumb to path dependence" },
+  { date: "jul 2026", tier: "minor", label: "put in my 2 weeks", note: "put in my 2 weeks" },
+  { date: "aug 2026", tier: "major", label: "Taipei", note: "Taipei" },
 ];
 
 const projects = [
@@ -274,23 +284,87 @@ function PhotoCaption({ item, size }: { item: Photo; size: "sm" | "lg" }) {
 /* ---------- Where I've been ---------- */
 
 function Experience() {
+  const [open, setOpen] = useState<number[]>([]);
+  const toggle = (i: number) =>
+    setOpen((prev) =>
+      prev.includes(i) ? prev.filter((x) => x !== i) : [...prev, i],
+    );
+
   return (
     <section id="experience" className="mx-auto max-w-screen-xl scroll-mt-20 px-6 py-16 md:px-12 md:py-24 lg:px-24">
       <SectionHeader eyebrow="03 / Where I've been" title="A chronology of places." />
-      <ol className="mt-10 max-w-3xl space-y-3">
-        {timeline.map((entry) => (
-          <li
-            key={entry.date + entry.note}
-            className="grid gap-x-8 sm:grid-cols-8"
-          >
-            <span className="font-mono text-xs leading-6 text-muted-foreground sm:col-span-2 sm:text-right">
-              {entry.date}
-            </span>
-            <span className="text-sm leading-6 text-foreground/90 sm:col-span-6">
-              {entry.note}
-            </span>
-          </li>
-        ))}
+      <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground/70">
+        tap a point for the full story
+      </p>
+
+      <ol className="relative mt-10 max-w-2xl">
+        <span
+          aria-hidden
+          className="absolute left-[5px] top-3 bottom-3 w-px bg-border"
+        />
+        {timeline.map((entry, i) => {
+          const major = entry.tier === "major";
+          const isOpen = open.includes(i);
+          const hasDetail = entry.note !== entry.label;
+
+          const row = (
+            <>
+              <span
+                aria-hidden
+                className={
+                  "absolute rounded-full ring-4 ring-background transition-all duration-200 " +
+                  (major
+                    ? "left-0 top-[5px] h-[11px] w-[11px] "
+                    : "left-[2px] top-[7px] h-[7px] w-[7px] ") +
+                  (isOpen ? "bg-foreground" : major ? "bg-moss" : "bg-border")
+                }
+              />
+              <span className="block font-mono text-[10px] uppercase tracking-[0.1em] text-muted-foreground">
+                {entry.date}
+              </span>
+              <span
+                className={
+                  "block text-sm leading-6 transition-colors " +
+                  (major ? "font-medium text-foreground" : "text-muted-foreground")
+                }
+              >
+                {entry.label}
+              </span>
+            </>
+          );
+
+          return (
+            <li key={entry.date + entry.label} className="relative pb-5 pl-8 last:pb-0">
+              {hasDetail ? (
+                <button
+                  type="button"
+                  onClick={() => toggle(i)}
+                  aria-expanded={isOpen}
+                  className="group block w-full text-left"
+                >
+                  {row}
+                </button>
+              ) : (
+                <div>{row}</div>
+              )}
+
+              {hasDetail && (
+                <div
+                  className={
+                    "grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none " +
+                    (isOpen ? "mt-2 grid-rows-[1fr]" : "grid-rows-[0fr]")
+                  }
+                >
+                  <div className="overflow-hidden">
+                    <p className="border-l border-border/60 pl-4 text-sm leading-relaxed text-muted-foreground">
+                      {entry.note}
+                    </p>
+                  </div>
+                </div>
+              )}
+            </li>
+          );
+        })}
       </ol>
     </section>
   );
