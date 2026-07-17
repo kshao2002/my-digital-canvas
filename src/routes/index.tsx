@@ -113,7 +113,7 @@ function Home() {
       <Projects />
       <PhotoStrip />
       <Interests />
-      <Interlude photo={interludePhotos[2]} fit="contain" />
+      <Interlude photo={interludePhotos[2]} />
       <Contact />
       <Interlude photo={interludePhotos[3]} />
       <SiteFooter />
@@ -174,13 +174,7 @@ function Hero() {
 
 /* ---------- Interlude (single wide photo) ---------- */
 
-function Interlude({
-  photo,
-  fit = "cover",
-}: {
-  photo: string;
-  fit?: "cover" | "contain";
-}) {
+function Interlude({ photo }: { photo: string }) {
   return (
     <section aria-hidden="false" className="mx-auto max-w-screen-xl px-6 py-10 md:px-12 md:py-16 lg:px-24">
       <figure className="overflow-hidden rounded-sm bg-card">
@@ -188,11 +182,7 @@ function Interlude({
           src={photo}
           alt=""
           loading="lazy"
-          className={
-            fit === "contain"
-              ? "mx-auto block max-h-[85vh] w-auto max-w-full object-contain"
-              : "block h-[50vh] max-h-[672px] min-h-[336px] w-full object-cover md:h-[62vh]"
-          }
+          className="block h-[50vh] max-h-[672px] min-h-[336px] w-full object-cover md:h-[62vh]"
         />
       </figure>
     </section>
