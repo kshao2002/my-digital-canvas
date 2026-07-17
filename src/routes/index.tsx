@@ -198,22 +198,29 @@ function About() {
       <SectionHeader eyebrow="02 / About" title="The longer version." />
       <div className="mt-10 max-w-3xl space-y-5 text-base leading-relaxed text-muted-foreground">
         <p>
-          I've always been drawn to understanding how things work — a curiosity
-          that pulled me through consulting, strategy, finance, and healthcare,
-          each environment adding a new layer to how I see the world.
+          I've always loved listening and learning from the world around me.
         </p>
         <p>
-          Somewhere along the way I realized the work that energizes me most is
-          the kind with a wider impact. At Northeastern I co-founded Huntington
-          Strategy Group to bring pro bono strategy to local nonprofits, and the
-          community we built around it is what I'm proudest of.
+          Most of that happens when I'm away from my temporary living
+          arrangement. Spend enough time in enough places and you start to
+          notice there's no single definition of a normal life, just a lot of
+          different ones, and everyone's fairly convinced theirs is the right
+          one. <span className="italic">Sonder</span> is the word. That's made
+          it hard for me to trust the idea that there's one well-marked path
+          that's correct, including whichever one I happen to be on.
         </p>
         <p>
-          These days I'm paying close attention to AI and how organizations
-          actually adopt it. My honest belief is that the technology is only as
-          good as the thinking behind it, and the most interesting problems live
-          in that gap. This August I'm moving to Taipei to build in public and
-          close the distance between creating value and creating good.
+          The other thing travel has taught me about myself is that the more
+          comfortable I get somewhere, the less I actually pay attention to it.
+          I stay curious when there's some friction. A new place, a new
+          problem, a situation where there's no existing playbook. These kinds
+          of environments energize me.
+        </p>
+        <p>
+          That's a big part of why I'm moving to Taipei: for reinvention. Taipei
+          is where I'm going to get a real signal, to actually understand what
+          people in a completely different society might need, before I try to
+          build anything.
         </p>
       </div>
     </section>
