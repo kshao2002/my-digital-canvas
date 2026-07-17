@@ -40,8 +40,8 @@ export const Route = createFileRoute("/")({
 
 // Travel photos. Captions/tags intentionally omitted for now.
 // Four interludes woven between sections; the rest fill the 3×3 strip.
-const interludePhotos = [p01, p13, p10, p04];
-const stripPhotos = [p02, p03, p05, p06, p07, p08, p09, p11, p12];
+const interludePhotos = [p01, p13, p10, p02];
+const stripPhotos = [p04, p03, p05, p06, p07, p08, p09, p11, p12];
 
 // One moment per line, quick and casual — big and small get equal weight.
 const timeline = [
