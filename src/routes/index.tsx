@@ -1,9 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
 import headshotAsset from "@/assets/headshot.jpeg.asset.json";
-import photo1 from "@/assets/photo-1.jpg";
-import photo2 from "@/assets/photo-2.jpg";
-import photo3 from "@/assets/photo-3.jpg";
-import photo4 from "@/assets/photo-4.jpg";
+import p01 from "@/assets/photos/p01.jpg";
+import p02 from "@/assets/photos/p02.jpg";
+import p03 from "@/assets/photos/p03.jpg";
+import p04 from "@/assets/photos/p04.jpg";
+import p05 from "@/assets/photos/p05.jpg";
+import p06 from "@/assets/photos/p06.jpg";
+import p07 from "@/assets/photos/p07.jpg";
+import p08 from "@/assets/photos/p08.jpg";
+import p09 from "@/assets/photos/p09.jpg";
+import p10 from "@/assets/photos/p10.jpg";
+import p11 from "@/assets/photos/p11.jpg";
+import p12 from "@/assets/photos/p12.jpg";
+import p13 from "@/assets/photos/p13.jpg";
 
 const headshotUrl = headshotAsset.url;
 
@@ -28,27 +37,10 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
-// Pool of travel landscapes — cycle these into the interludes and strip.
-// Swap/extend the array as more photos are added to src/assets/.
-const photoPool = [photo1, photo2, photo3, photo4];
-
-type Interlude = { place: string; camera: string };
-
-const interludes: Interlude[] = [
-  { place: "Lago di Braies, IT", camera: "Fujifilm X-T30 III" },
-  { place: "Lisbon, PT", camera: "Fujifilm X-T30 III" },
-  { place: "Dolomites, IT", camera: "Fujifilm X-T30 III" },
-  { place: "Erg Chebbi, MA", camera: "Fujifilm X-T30 III" },
-];
-
-const stripPhotos: Interlude[] = [
-  { place: "Porto, PT", camera: "Fujifilm X-T30 III" },
-  { place: "Chefchaouen, MA", camera: "Fujifilm X-T30 III" },
-  { place: "Taipei, TW", camera: "Fujifilm X-T30 III" },
-  { place: "Tokyo, JP", camera: "Fujifilm X-T30 III" },
-  { place: "Seoul, KR", camera: "Fujifilm X-T30 III" },
-  { place: "Bangkok, TH", camera: "Fujifilm X-T30 III" },
-];
+// Travel photos. Captions/tags intentionally omitted for now.
+// Four wide interludes woven between sections; the rest fill the 3×3 strip.
+const interludePhotos = [p01, p02, p03, p04];
+const stripPhotos = [p05, p06, p07, p08, p09, p10, p11, p12, p13];
 
 // One moment per line, quick and casual — big and small get equal weight.
 const timeline = [
@@ -114,15 +106,15 @@ function Home() {
   return (
     <div id="top" className="bg-background text-foreground selection:bg-mint/30">
       <Hero />
-      <Interlude photo={photoPool[0]} caption={interludes[0]} />
+      <Interlude photo={interludePhotos[0]} />
       <Experience />
-      <Interlude photo={photoPool[1]} caption={interludes[1]} />
+      <Interlude photo={interludePhotos[1]} />
       <Projects />
       <PhotoStrip />
       <Interests />
-      <Interlude photo={photoPool[2]} caption={interludes[2]} />
+      <Interlude photo={interludePhotos[2]} />
       <Contact />
-      <Interlude photo={photoPool[3]} caption={interludes[3]} />
+      <Interlude photo={interludePhotos[3]} />
       <SiteFooter />
     </div>
   );
@@ -181,19 +173,16 @@ function Hero() {
 
 /* ---------- Interlude (single wide photo) ---------- */
 
-function Interlude({ photo, caption }: { photo: string; caption: Interlude }) {
+function Interlude({ photo }: { photo: string }) {
   return (
     <section aria-hidden="false" className="mx-auto max-w-screen-xl px-6 py-10 md:px-12 md:py-16 lg:px-24">
-      <figure className="relative overflow-hidden rounded-sm bg-card">
+      <figure className="overflow-hidden rounded-sm bg-card">
         <img
           src={photo}
           alt=""
           loading="lazy"
           className="block h-[42vh] max-h-[560px] min-h-[280px] w-full object-cover md:h-[52vh]"
         />
-        <figcaption className="pointer-events-none absolute bottom-3 left-3 rounded-sm bg-foreground/85 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-background md:bottom-4 md:left-4 md:text-[11px]">
-          {caption.place} — {caption.camera}
-        </figcaption>
       </figure>
     </section>
   );
@@ -268,20 +257,14 @@ function PhotoStrip() {
   return (
     <section className="mx-auto max-w-screen-xl px-6 py-10 md:px-12 md:py-14 lg:px-24">
       <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
-        {stripPhotos.map((cap, i) => (
-          <figure
-            key={cap.place + i}
-            className="relative overflow-hidden rounded-sm bg-card"
-          >
+        {stripPhotos.map((photo, i) => (
+          <figure key={i} className="overflow-hidden rounded-sm bg-card">
             <img
-              src={photoPool[i % photoPool.length]}
+              src={photo}
               alt=""
               loading="lazy"
-              className="block aspect-[4/5] w-full object-cover"
+              className="block aspect-square w-full object-cover"
             />
-            <figcaption className="pointer-events-none absolute bottom-2 left-2 rounded-sm bg-foreground/85 px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em] text-background md:text-[10px]">
-              {cap.place} — {cap.camera}
-            </figcaption>
           </figure>
         ))}
       </div>
