@@ -98,18 +98,18 @@ const projects = [
   {
     title: "This website",
     blurb:
-      "A vibe-coded personal site — the real project is developing design taste through AI iteration. Every section is a small experiment: prompt, react, refine, ship.",
+      "Built with Lovable and Claude Code. Most of the work was reacting to drafts and rewriting them until they actually sounded like me, not generic AI output.",
     stack: ["TanStack Start", "Tailwind", "Lovable"],
-    href: "https://github.com/kevin-shao",
+    href: "https://github.com/kshao2002/my-digital-canvas",
     hrefLabel: "GitHub",
   },
   {
     title: "Huntington Strategy Group",
     blurb:
-      "[PLACEHOLDER — add a 1–2 sentence description of what HSG does, your role, and one or two outcomes worth mentioning.]",
-    stack: ["Strategy", "Consulting"],
-    href: "#",
-    hrefLabel: "Link",
+      "My brainchild. Founded Northeastern's first social impact strategy consulting group alongside 4 peers. Scaled the team from 2 projects and 12 consultants every semester to 4 projects and 40 consultants.",
+    stack: ["Operator", "Consulting", "Business Development", "Leadership"],
+    href: "/hsg-annual-report-2024-2025.pdf",
+    hrefLabel: "Annual Report",
   },
 ];
 
