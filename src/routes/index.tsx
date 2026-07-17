@@ -63,17 +63,25 @@ const stripPhotos: Photo[] = [
 
 // One moment per line, quick and casual — big and small get equal weight.
 const timeline = [
-  { date: "2002", note: "grew up in Plano, TX" },
-  { date: "aug 2020", note: "left Texas for Northeastern — Boston, MA" },
-  { date: "jan 2022", note: "first co-op — digital health at BCG" },
-  { date: "2022", note: "founded Huntington Strategy Group — strategy for local nonprofits" },
+  { date: "jul 2002 — aug 2020", note: "grew up in Plano, TX" },
+  { date: "aug 2020", note: "left Texas for Northeastern University — Boston, MA. escaped the bubble" },
+  { date: "jul — aug 2021", note: "New York, NY. internship at Montefiore Hospital in the Bronx" },
+  { date: "sep 2021", note: "started a barista job at Caffe Bene, quit in a month" },
+  { date: "jan 2022", note: "first co-op at BCG on the digital health knowledge team" },
+  { date: "jul 2022", note: "London School of Economics summer session" },
+  { date: "oct 2022", note: "got the idea to start Huntington Strategy Group" },
   { date: "jan 2023", note: "consulting co-op at PwC" },
-  { date: "sep 2023", note: "growth strategy at CareWallet, a healthtech startup" },
-  { date: "jul 2024", note: "due diligence at Stax" },
+  { date: "sep 2023", note: "joined CareWallet, a healthtech startup, to lead growth. competed in a few startup competitions" },
+  { date: "jul 2024", note: "started 3rd co-op at Stax, still shooting for consulting" },
+  { date: "jan 2025", note: "solo traveled for the first time — London, Paris, Madrid, Barcelona, Seville" },
   { date: "may 2025", note: "graduated. left Boston" },
-  { date: "may — jul 2025", note: "backpacked Japan, South Korea, Indonesia, China, Thailand" },
-  { date: "aug 2025", note: "moved to Arlington, VA — business analyst at Capital One" },
-  { date: "aug 2026", note: "Taipei. no return date" },
+  { date: "may — jul 2025", note: "Japan, Singapore, Thailand, China, South Korea, Indonesia. never anywhere more than 2 weeks at a time" },
+  { date: "aug 2025", note: "moved to Arlington, VA to start corporate job at Capital One" },
+  { date: "nov 2025", note: "traveled to Iceland with 2 friends. unlocked new terrains" },
+  { date: "feb 2026", note: "Puerto Rico. vacation instead of travel for once" },
+  { date: "may 2026", note: "Berlin, Copenhagen, Amsterdam. realized there were infinite paths I could take, and I needn't succumb to path dependence" },
+  { date: "jul 2026", note: "put in my 2 weeks" },
+  { date: "aug 2026", note: "Taipei" },
 ];
 
 const projects = [
