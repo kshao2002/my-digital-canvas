@@ -1,5 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import headshotAsset from "@/assets/headshot.jpeg.asset.json";
 import p01 from "@/assets/photos/p01.jpg";
 import p02 from "@/assets/photos/p02.jpg";
 import p03 from "@/assets/photos/p03.jpg";
@@ -13,8 +12,10 @@ import p10 from "@/assets/photos/p10.jpg";
 import p11 from "@/assets/photos/p11.jpg";
 import p12 from "@/assets/photos/p12.jpg";
 import p13 from "@/assets/photos/p13.jpg";
+import profpic from "@/assets/photos/profpic.jpg";
 
-const headshotUrl = headshotAsset.url;
+// Hero portrait.
+const heroPhoto = profpic;
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -38,9 +39,9 @@ export const Route = createFileRoute("/")({
 });
 
 // Travel photos. Captions/tags intentionally omitted for now.
-// Four wide interludes woven between sections; the rest fill the 3×3 strip.
-const interludePhotos = [p01, p02, p03, p04];
-const stripPhotos = [p05, p06, p07, p08, p09, p10, p11, p12, p13];
+// Four interludes woven between sections; the rest fill the 3×3 strip.
+const interludePhotos = [p01, p13, p10, p04];
+const stripPhotos = [p02, p03, p05, p06, p07, p08, p09, p11, p12];
 
 // One moment per line, quick and casual — big and small get equal weight.
 const timeline = [
@@ -127,9 +128,9 @@ function Hero() {
     <section className="mx-auto max-w-screen-xl px-6 pb-16 pt-16 md:px-12 md:pb-24 md:pt-24 lg:px-24">
       <div className="grid gap-10 lg:grid-cols-[auto_1fr] lg:gap-14">
         <img
-          src={headshotUrl}
-          alt="Portrait of Kevin Shao"
-          className="h-24 w-24 rounded-full object-cover ring-1 ring-border sm:h-28 sm:w-28 lg:h-32 lg:w-32"
+          src={heroPhoto}
+          alt="Kevin Shao"
+          className="h-52 w-40 rounded-2xl object-cover object-center ring-1 ring-border sm:h-60 sm:w-44 lg:h-72 lg:w-56"
         />
         <div className="max-w-3xl">
           <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
@@ -181,7 +182,7 @@ function Interlude({ photo }: { photo: string }) {
           src={photo}
           alt=""
           loading="lazy"
-          className="block h-[42vh] max-h-[560px] min-h-[280px] w-full object-cover md:h-[52vh]"
+          className="block h-[50vh] max-h-[672px] min-h-[336px] w-full object-cover md:h-[62vh]"
         />
       </figure>
     </section>
