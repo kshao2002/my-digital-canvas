@@ -44,8 +44,8 @@ type Photo = { src: string; place: string; camera?: string };
 
 const interludePhotos: Photo[] = [
   { src: p01, place: "Hvalfjarðarsveit, Iceland", camera: "Fujifilm X-T30 II" },
-  { src: p13, place: "San Juan, PR", camera: "Fujifilm X-T30 III" },
   { src: p09, place: "Kyoto, Japan", camera: "iPhone" },
+  { src: p13, place: "San Juan, PR", camera: "Fujifilm X-T30 III" },
   { src: p02, place: "Jökulsárlón, Iceland" },
 ];
 
@@ -125,14 +125,14 @@ function Home() {
   return (
     <div id="top" className="bg-background text-foreground selection:bg-mint/30">
       <Hero />
-      <About />
       <Interlude item={interludePhotos[0]} />
-      <Experience />
+      <About />
       <Interlude item={interludePhotos[1]} />
+      <Experience />
+      <Interlude item={interludePhotos[2]} />
       <Projects />
       <PhotoStrip />
       <Interests />
-      <Interlude item={interludePhotos[2]} />
       <Contact />
       <Interlude item={interludePhotos[3]} />
       <SiteFooter />
