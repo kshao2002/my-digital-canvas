@@ -125,6 +125,7 @@ function Home() {
   return (
     <div id="top" className="bg-background text-foreground selection:bg-mint/30">
       <Hero />
+      <About />
       <Interlude item={interludePhotos[0]} />
       <Experience />
       <Interlude item={interludePhotos[1]} />
@@ -170,10 +171,10 @@ function Hero() {
 
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
             <a
-              href="#experience"
+              href="#about"
               className="group inline-flex items-center gap-1.5 text-foreground transition-colors hover:text-mint"
             >
-              Experience
+              About
               <span aria-hidden className="transition-transform group-hover:translate-y-0.5">↓</span>
             </a>
             <a
@@ -185,6 +186,36 @@ function Hero() {
             </a>
           </div>
         </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- About ---------- */
+
+function About() {
+  return (
+    <section id="about" className="mx-auto max-w-screen-xl scroll-mt-20 px-6 pb-8 pt-4 md:px-12 md:pb-12 md:pt-8 lg:px-24">
+      <SectionHeader eyebrow="02 / About" title="The longer version." />
+      <div className="mt-10 max-w-3xl space-y-5 text-base leading-relaxed text-muted-foreground">
+        <p>
+          I've always been drawn to understanding how things work — a curiosity
+          that pulled me through consulting, strategy, finance, and healthcare,
+          each environment adding a new layer to how I see the world.
+        </p>
+        <p>
+          Somewhere along the way I realized the work that energizes me most is
+          the kind with a wider impact. At Northeastern I co-founded Huntington
+          Strategy Group to bring pro bono strategy to local nonprofits, and the
+          community we built around it is what I'm proudest of.
+        </p>
+        <p>
+          These days I'm paying close attention to AI and how organizations
+          actually adopt it. My honest belief is that the technology is only as
+          good as the thinking behind it, and the most interesting problems live
+          in that gap. This August I'm moving to Taipei to build in public and
+          close the distance between creating value and creating good.
+        </p>
       </div>
     </section>
   );
