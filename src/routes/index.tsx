@@ -100,7 +100,7 @@ const projects = [
     blurb:
       "Built with Lovable and Claude Code. Most of the work was reacting to drafts and rewriting them until they actually sounded like me, not generic AI output.",
     stack: ["TanStack Start", "Tailwind", "Lovable"],
-    href: "https://github.com/kshao2002/my-digital-canvas",
+    href: "https://github.com/kshao2002",
     hrefLabel: "GitHub",
   },
   {
