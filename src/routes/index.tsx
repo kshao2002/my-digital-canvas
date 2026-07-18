@@ -46,7 +46,7 @@ const interludePhotos: Photo[] = [
   { src: p01, place: "Hvalfjarðarsveit, Iceland", camera: "Fujifilm X-T30 II" },
   { src: p09, place: "Kyoto, Japan", camera: "iPhone" },
   { src: p13, place: "San Juan, PR", camera: "Fujifilm X-T30 III" },
-  { src: p02, place: "Jökulsárlón, Iceland" },
+  { src: p02, place: "Jökulsárlón, Iceland", camera: "Fujifilm X-T30 II" },
 ];
 
 const stripPhotos: Photo[] = [
