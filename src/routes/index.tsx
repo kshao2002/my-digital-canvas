@@ -9,7 +9,6 @@ import p06 from "@/assets/photos/p06.jpg";
 import p07 from "@/assets/photos/p07.jpg";
 import p08 from "@/assets/photos/p08.jpg";
 import p09 from "@/assets/photos/p09.jpg";
-import p10 from "@/assets/photos/p10.jpg";
 import p11 from "@/assets/photos/p11.jpg";
 import p12 from "@/assets/photos/p12.jpg";
 import p13 from "@/assets/photos/p13.jpg";
@@ -57,7 +56,6 @@ const stripPhotos: Photo[] = [
   { src: p06, place: "Copenhagen, Denmark", camera: "Fujifilm X-T30 III" },
   { src: p07, place: "Copenhagen, Denmark", camera: "Fujifilm X-T30 III" },
   { src: p08, place: "Amsterdam" },
-  { src: p10, place: "Singapore", camera: "Canon G7X" },
   { src: p11, place: "Singapore", camera: "Canon G7X" },
   { src: p12, place: "San Juan, PR" },
 ];
@@ -413,7 +411,7 @@ function Projects() {
 function PhotoStrip() {
   return (
     <section className="mx-auto max-w-screen-xl px-6 py-10 md:px-12 md:py-14 lg:px-24">
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
+      <div className="grid grid-cols-2 gap-3 md:gap-4">
         {stripPhotos.map((item) => (
           <figure key={item.src} className="relative overflow-hidden rounded-sm bg-card">
             <img
