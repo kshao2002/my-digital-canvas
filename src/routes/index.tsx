@@ -50,14 +50,14 @@ const interludePhotos: Photo[] = [
 ];
 
 const stripPhotos: Photo[] = [
-  { src: p04, place: "Kyoto, Japan" },
-  { src: p03, place: "Boston, MA" },
+  { src: p04, place: "Kyoto, Japan", camera: "Canon G7X" },
+  { src: p03, place: "Boston, MA", camera: "Canon G7X" },
   { src: p05, place: "Copenhagen, Denmark", camera: "Fujifilm X-T30 III" },
   { src: p06, place: "Copenhagen, Denmark", camera: "Fujifilm X-T30 III" },
   { src: p07, place: "Copenhagen, Denmark", camera: "Fujifilm X-T30 III" },
-  { src: p08, place: "Amsterdam" },
+  { src: p08, place: "Amsterdam, Netherlands", camera: "Fujifilm X-T30 III" },
   { src: p11, place: "Singapore", camera: "Canon G7X" },
-  { src: p12, place: "San Juan, PR" },
+  { src: p12, place: "San Juan, PR", camera: "Fujifilm X-T30 III" },
 ];
 
 // Vertical timeline. tier "major" = a place (bigger dot); "minor" = something that
