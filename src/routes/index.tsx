@@ -24,13 +24,13 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Kevin Shao — strategy and AI. Capital One; formerly BCG, PwC, Stax, CareWallet. Photographer, traveler, reader.",
+          "Kevin Shao — strategist turned builder, moving to Taipei. Capital One; formerly BCG, PwC, Stax, CareWallet. Photographer, traveler, reader.",
       },
-      { property: "og:title", content: "Kevin Shao — Strategy & AI" },
+      { property: "og:title", content: "Kevin Shao — Building in Taipei" },
       {
         property: "og:description",
         content:
-          "Strategy and AI. Capital One; formerly BCG, PwC, Stax, CareWallet. Photographer, traveler, reader.",
+          "Strategist turned builder, moving to Taipei. Capital One; formerly BCG, PwC, Stax, CareWallet. Photographer, traveler, reader.",
       },
     ],
     links: [{ rel: "canonical", href: "/" }],
@@ -89,7 +89,7 @@ const timeline: TimelineEntry[] = [
   { date: "feb 2026", tier: "major", label: "Puerto Rico", note: "Puerto Rico. vacation instead of travel for once" },
   { date: "may 2026", tier: "major", label: "Berlin · Copenhagen · Amsterdam", note: "Berlin, Copenhagen, Amsterdam. realized there were infinite paths I could take, and I needn't succumb to path dependence" },
   { date: "jul 2026", tier: "minor", label: "put in my 2 weeks", note: "put in my 2 weeks" },
-  { date: "aug 2026", tier: "major", label: "Taipei", note: "Taipei" },
+  { date: "aug 2026", tier: "major", label: "Taipei", note: "starting from zero, on purpose — getting close to the people building AI, and figuring out what to build myself" },
 ];
 
 const projects = [
@@ -98,7 +98,7 @@ const projects = [
     blurb:
       "Built with Lovable and Claude Code. Most of the work was reacting to drafts and rewriting them until they actually sounded like me, not generic AI output.",
     stack: ["TanStack Start", "Tailwind", "Lovable"],
-    href: "https://github.com/kshao2002",
+    href: "https://github.com/kshao2002/my-digital-canvas",
     hrefLabel: "GitHub",
   },
   {
@@ -170,7 +170,7 @@ function Hero() {
         <div className="max-w-3xl">
           <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
             <span aria-hidden className="mr-2 text-foreground">●</span>
-            Kevin Shao — Strategy &amp; AI
+            Kevin Shao — Building in Taipei
           </p>
 
           <h1 className="mt-6 font-serif text-3xl font-normal leading-[1.15] tracking-tight text-foreground text-balance sm:text-4xl md:text-5xl lg:text-[3.4rem]">
