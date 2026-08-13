@@ -118,9 +118,9 @@ const reading = [
     note: "A reminder to stay present rather than getting lost in what's next.",
   },
   {
-    title: "The Squiggly Career",
-    author: "Helen Tupper & Sarah Ellis",
-    note: "Reframed how I think about career growth. Skills compound in ways titles don't.",
+    title: "The Pathless Path",
+    author: "Paul Millerd",
+    note: "He left consulting and moved to Taiwan without a plan. Reading it feels like a preview.",
   },
   {
     title: "Greenlights",
