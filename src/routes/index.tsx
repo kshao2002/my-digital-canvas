@@ -12,10 +12,10 @@ import p09 from "@/assets/photos/p09.jpg";
 import p11 from "@/assets/photos/p11.jpg";
 import p12 from "@/assets/photos/p12.jpg";
 import p13 from "@/assets/photos/p13.jpg";
-import profpic from "@/assets/photos/profpic.jpg";
+import profpic2 from "@/assets/photos/profpic2.jpg";
 
 // Hero portrait.
-const heroPhoto = profpic;
+const heroPhoto = profpic2;
 
 export const Route = createFileRoute("/")({
   head: () => ({
