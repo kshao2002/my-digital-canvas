@@ -139,20 +139,54 @@ const intoList = [
 
 function Home() {
   return (
-    <div id="top" className="bg-background text-foreground selection:bg-mint/30">
-      <Hero />
-      <Interlude item={interludePhotos[0]} />
-      <About />
-      <Interlude item={interludePhotos[1]} />
-      <Experience />
-      <Interlude item={interludePhotos[2]} />
-      <Projects />
-      <PhotoStrip />
-      <Interests />
-      <Contact />
-      <Interlude item={interludePhotos[3]} />
-      <SiteFooter />
+    <div id="top" className="bg-background text-foreground selection:bg-mint/20">
+      <div className="mx-auto w-full max-w-5xl px-6 pb-24 pt-12 md:px-10 md:pt-20">
+        <Hero />
+        <Interlude item={interludePhotos[0]} />
+        <About />
+        <Interlude item={interludePhotos[1]} />
+        <Experience />
+        <Interlude item={interludePhotos[2]} />
+        <Projects />
+        <PhotoStrip />
+        <Interests />
+        <Contact />
+        <Interlude item={interludePhotos[3]} />
+        <SiteFooter />
+      </div>
     </div>
+  );
+}
+
+/* ---------- Shared rail primitives ---------- */
+
+function Rail({ label }: { label: string }) {
+  return (
+    <div className="md:col-span-4">
+      <div className="sticky top-24 w-fit border-b border-border pb-2 font-mono text-[10px] uppercase tracking-[0.2em] text-mint">
+        {label}
+      </div>
+    </div>
+  );
+}
+
+function Section({
+  id,
+  label,
+  children,
+}: {
+  id?: string;
+  label: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section
+      id={id}
+      className="grid scroll-mt-24 grid-cols-1 gap-6 pb-28 md:grid-cols-10 md:gap-8 md:pb-40"
+    >
+      <Rail label={label} />
+      <div className="md:col-span-6">{children}</div>
+    </section>
   );
 }
 
@@ -160,49 +194,53 @@ function Home() {
 
 function Hero() {
   return (
-    <section className="mx-auto max-w-screen-xl px-6 pb-16 pt-16 md:px-12 md:pb-24 md:pt-24 lg:px-24">
-      <div className="grid gap-10 lg:grid-cols-[auto_1fr] lg:gap-14">
+    <header className="grid grid-cols-1 gap-8 pb-28 md:grid-cols-10 md:pb-40">
+      <div className="flex flex-col md:col-span-4">
+        <div className="w-fit border-b border-border pb-2 font-mono text-[10px] uppercase tracking-[0.2em] text-mint">
+          01 / Intro
+        </div>
         <img
           src={heroPhoto}
           alt="Kevin Shao"
-          className="h-52 w-40 rounded-2xl object-cover object-center ring-1 ring-border sm:h-60 sm:w-44 lg:h-72 lg:w-56"
+          className="mt-8 h-56 w-44 object-cover object-center grayscale transition-all duration-700 hover:grayscale-0 md:h-64 md:w-48"
         />
-        <div className="max-w-3xl">
-          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
-            <span aria-hidden className="mr-2 text-foreground">●</span>
-            Kevin Shao — Building in Taipei
-          </p>
+      </div>
 
-          <h1 className="mt-6 font-serif text-3xl font-normal leading-[1.15] tracking-tight text-foreground text-balance sm:text-4xl md:text-5xl lg:text-[3.4rem]">
-            I'm moving to Taipei to bet on myself. No blueprint, no network,
-            no safety net.
-          </h1>
+      <div className="md:col-span-6">
+        <h1 className="font-serif text-5xl font-normal leading-[0.95] tracking-tight text-foreground text-balance md:text-7xl">
+          I&apos;m moving to <span className="mark-underline">Taipei</span> to bet on
+          myself.
+          <span className="mt-3 block italic text-foreground/85">
+            No blueprint, no <span className="mark-underline">network</span>, no
+            safety net.
+          </span>
+        </h1>
 
-          <p className="mt-8 max-w-2xl text-base leading-relaxed text-muted-foreground">
-            Currently a business analyst at Capital One. Previously BCG, PwC,
-            Stax, and CareWallet. Off the clock: photographer, traveler, and
-            somewhere in the middle of three books.
-          </p>
+        <p className="mt-10 max-w-lg text-lg font-light leading-relaxed text-muted-foreground">
+          Currently a business analyst at{" "}
+          <span className="mark-accent">Capital One</span>. Previously BCG, PwC,
+          Stax, and CareWallet. Off the clock: photographer, traveler, and
+          somewhere in the middle of three books.
+        </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
-            <a
-              href="#about"
-              className="group inline-flex items-center gap-1.5 text-foreground transition-colors hover:text-mint"
-            >
-              About
-              <span aria-hidden className="transition-transform group-hover:translate-y-0.5">↓</span>
-            </a>
-            <a
-              href="mailto:kshao2002@gmail.com"
-              className="group inline-flex items-center gap-1.5 text-foreground transition-colors hover:text-mint"
-            >
-              Say hello
-              <span aria-hidden className="transition-transform group-hover:translate-x-0.5">→</span>
-            </a>
-          </div>
+        <div className="mt-10 flex flex-wrap items-center gap-x-10 gap-y-4 font-mono text-[11px] uppercase tracking-[0.18em]">
+          <a
+            href="#about"
+            className="group inline-flex items-center gap-2 border-b border-foreground pb-1 transition-colors hover:border-mint hover:text-mint"
+          >
+            About
+            <span aria-hidden className="transition-transform group-hover:translate-y-0.5">↓</span>
+          </a>
+          <a
+            href="mailto:kshao2002@gmail.com"
+            className="group inline-flex items-center gap-2 border-b border-foreground pb-1 transition-colors hover:border-mint hover:text-mint"
+          >
+            Say hello
+            <span aria-hidden className="transition-transform group-hover:translate-x-0.5">→</span>
+          </a>
         </div>
       </div>
-    </section>
+    </header>
   );
 }
 
@@ -210,36 +248,42 @@ function Hero() {
 
 function About() {
   return (
-    <section id="about" className="mx-auto max-w-screen-xl scroll-mt-20 px-6 pb-8 pt-4 md:px-12 md:pb-12 md:pt-8 lg:px-24">
-      <SectionHeader eyebrow="02 / About" title="The longer version." />
-      <div className="mt-10 max-w-3xl space-y-5 text-base leading-relaxed text-muted-foreground">
+    <Section id="about" label="02 / About">
+      <p className="font-serif text-3xl leading-snug text-foreground md:text-4xl">
+        I&apos;ve always loved <span className="mark-underline">listening</span>{" "}
+        and learning from the world around me.
+      </p>
+
+      <div className="mt-8 h-px w-12 bg-border" />
+
+      <div className="mt-8 space-y-6 text-lg font-light leading-relaxed text-foreground/80">
         <p>
-          I've always loved listening and learning from the world around me.
-        </p>
-        <p>
-          Most of that happens when I'm away from my temporary living
+          Most of that happens when I&apos;m away from my temporary living
           arrangement. Spend enough time in enough places and you start to
-          notice there's no single definition of a normal life, just a lot of
-          different ones, and everyone's fairly convinced theirs is the right
-          one. <span className="italic">Sonder</span> is the word. That's made
-          it hard for me to trust the idea that there's one well-marked path
-          that's correct, including whichever one I happen to be on.
+          notice there&apos;s no single definition of a normal life, just a lot
+          of different ones, and everyone&apos;s fairly convinced theirs is the
+          right one. <span className="mark-italic mark-accent">Sonder</span> is
+          the word. That&apos;s made it hard for me to trust the idea that
+          there&apos;s one well-marked path that&apos;s correct, including
+          whichever one I happen to be on.
         </p>
         <p>
           The other thing travel has taught me about myself is that the more
           comfortable I get somewhere, the less I actually pay attention to it.
-          I stay curious when there's some friction. A new place, a new
-          problem, a situation where there's no existing playbook. These kinds
-          of environments energize me.
+          I stay curious when there&apos;s some{" "}
+          <span className="mark-pill">friction</span>. A new place, a new
+          problem, a situation where there&apos;s no existing playbook. These
+          kinds of environments energize me.
         </p>
         <p>
-          That's a big part of why I'm moving to Taipei: for reinvention. Taipei
-          is where I'm going to get a real signal, to actually understand what
+          That&apos;s a big part of why I&apos;m moving to Taipei: for{" "}
+          <span className="mark-underline">reinvention</span>. Taipei is where
+          I&apos;m going to get a real signal, to actually understand what
           people in a completely different society might need, before I try to
           build anything.
         </p>
       </div>
-    </section>
+    </Section>
   );
 }
 
@@ -247,17 +291,15 @@ function About() {
 
 function Interlude({ item }: { item: Photo }) {
   return (
-    <section aria-hidden="false" className="mx-auto max-w-screen-xl px-6 py-10 md:px-12 md:py-16 lg:px-24">
-      <figure className="relative overflow-hidden rounded-sm bg-card">
-        <img
-          src={item.src}
-          alt=""
-          loading="lazy"
-          className="block h-[50vh] max-h-[672px] min-h-[336px] w-full object-cover md:h-[62vh]"
-        />
-        <PhotoCaption item={item} size="lg" />
-      </figure>
-    </section>
+    <figure className="relative mb-28 overflow-hidden bg-card md:mb-40">
+      <img
+        src={item.src}
+        alt=""
+        loading="lazy"
+        className="block h-[46vh] max-h-[620px] min-h-[300px] w-full object-cover md:h-[58vh]"
+      />
+      <PhotoCaption item={item} size="lg" />
+    </figure>
   );
 }
 
@@ -265,12 +307,12 @@ function PhotoCaption({ item, size }: { item: Photo; size: "sm" | "lg" }) {
   const text = item.camera ? `${item.place} — ${item.camera}` : item.place;
   const pos =
     size === "lg"
-      ? "bottom-3 left-3 px-2.5 py-1 text-[10px] md:bottom-4 md:left-4 md:text-[11px]"
-      : "bottom-2 left-2 px-2 py-0.5 text-[9px] md:text-[10px]";
+      ? "bottom-3 left-3 px-2.5 py-1 text-[9px] md:bottom-4 md:left-4 md:text-[10px]"
+      : "bottom-2 left-2 px-2 py-0.5 text-[8px] md:text-[9px]";
   return (
     <figcaption
       className={
-        "pointer-events-none absolute rounded-sm bg-foreground/85 font-mono uppercase tracking-[0.14em] text-background " +
+        "pointer-events-none absolute bg-foreground/80 font-mono uppercase tracking-[0.18em] text-background " +
         pos
       }
     >
@@ -289,13 +331,15 @@ function Experience() {
     );
 
   return (
-    <section id="experience" className="mx-auto max-w-screen-xl scroll-mt-20 px-6 py-16 md:px-12 md:py-24 lg:px-24">
-      <SectionHeader eyebrow="03 / Where I've been" title="A chronology of places." />
-      <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground/70">
+    <Section id="experience" label="03 / Where I've been">
+      <p className="font-serif text-3xl italic leading-snug text-foreground md:text-4xl">
+        A chronology of places.
+      </p>
+      <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground/70">
         tap a point for the full story
       </p>
 
-      <ol className="relative mt-10 max-w-2xl">
+      <ol className="relative mt-12">
         <span
           aria-hidden
           className="absolute left-[5px] top-3 bottom-3 w-px bg-border"
@@ -312,18 +356,20 @@ function Experience() {
                 className={
                   "absolute rounded-full ring-4 ring-background transition-all duration-200 " +
                   (major
-                    ? "left-0 top-[5px] h-[11px] w-[11px] "
-                    : "left-[2px] top-[7px] h-[7px] w-[7px] ") +
-                  (isOpen ? "bg-foreground" : major ? "bg-moss" : "bg-border")
+                    ? "left-0 top-[6px] h-[11px] w-[11px] "
+                    : "left-[2px] top-[8px] h-[7px] w-[7px] ") +
+                  (isOpen ? "bg-mint" : major ? "bg-foreground/70" : "bg-border")
                 }
               />
-              <span className="block font-mono text-[10px] uppercase tracking-[0.1em] text-muted-foreground">
+              <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
                 {entry.date}
               </span>
               <span
                 className={
-                  "block text-sm leading-6 transition-colors " +
-                  (major ? "font-medium text-foreground" : "text-muted-foreground")
+                  "block transition-all " +
+                  (major
+                    ? "font-serif text-2xl leading-snug text-foreground group-hover:italic"
+                    : "text-base font-light leading-relaxed text-foreground/70 group-hover:text-foreground")
                 }
               >
                 {entry.label}
@@ -332,7 +378,10 @@ function Experience() {
           );
 
           return (
-            <li key={entry.date + entry.label} className="relative pb-5 pl-8 last:pb-0">
+            <li
+              key={entry.date + entry.label}
+              className="relative border-b border-border/70 pb-5 pl-9 pt-5 last:border-0"
+            >
               {hasDetail ? (
                 <button
                   type="button"
@@ -350,11 +399,11 @@ function Experience() {
                 <div
                   className={
                     "grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none " +
-                    (isOpen ? "mt-2 grid-rows-[1fr]" : "grid-rows-[0fr]")
+                    (isOpen ? "mt-3 grid-rows-[1fr]" : "grid-rows-[0fr]")
                   }
                 >
                   <div className="overflow-hidden">
-                    <p className="border-l border-border/60 pl-4 text-sm leading-relaxed text-muted-foreground">
+                    <p className="max-w-md text-base font-light leading-relaxed text-foreground/70">
                       {entry.note}
                     </p>
                   </div>
@@ -364,7 +413,7 @@ function Experience() {
           );
         })}
       </ol>
-    </section>
+    </Section>
   );
 }
 
@@ -372,22 +421,27 @@ function Experience() {
 
 function Projects() {
   return (
-    <section id="projects" className="mx-auto max-w-screen-xl scroll-mt-20 px-6 py-16 md:px-12 md:py-24 lg:px-24">
-      <SectionHeader eyebrow="04 / Projects" title="Two things worth pointing at." />
-      <ul className="mt-10 grid max-w-4xl gap-8 md:grid-cols-2">
+    <Section id="projects" label="04 / Projects">
+      <p className="font-serif text-3xl italic leading-snug text-foreground md:text-4xl">
+        Two things worth pointing at.
+      </p>
+
+      <ul className="mt-10 divide-y divide-border">
         {projects.map((p) => (
-          <li
-            key={p.title}
-            className="rounded-md border border-border/60 bg-card/40 p-6 transition-colors hover:bg-card/70"
-          >
-            <h3 className="font-medium text-foreground">{p.title}</h3>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{p.blurb}</p>
-            <ul className="mt-4 flex flex-wrap gap-1.5">
+          <li key={p.title} className="py-10 first:pt-0 last:pb-0">
+            <h3 className="font-serif text-3xl leading-tight text-foreground">
+              {p.title}
+            </h3>
+            <p className="mt-4 max-w-lg text-lg font-light leading-relaxed text-foreground/75">
+              {p.blurb}
+            </p>
+            <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2">
               {p.stack.map((s) => (
-                <li key={s}>
-                  <span className="inline-flex items-center rounded-full bg-mint/10 px-2.5 py-0.5 font-mono text-[11px] text-mint">
-                    {s}
-                  </span>
+                <li
+                  key={s}
+                  className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground"
+                >
+                  {s}
                 </li>
               ))}
             </ul>
@@ -395,83 +449,83 @@ function Projects() {
               href={p.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-5 inline-flex items-baseline gap-1 text-sm font-medium text-foreground hover:text-mint"
+              className="mt-6 inline-flex items-baseline gap-1.5 border-b border-foreground pb-1 font-mono text-[11px] uppercase tracking-[0.18em] transition-colors hover:border-mint hover:text-mint"
             >
               {p.hrefLabel} <span aria-hidden>↗</span>
             </a>
           </li>
         ))}
       </ul>
-    </section>
+    </Section>
   );
 }
 
-/* ---------- Photo strip (denser, 3–4 smaller images) ---------- */
+/* ---------- Photo strip ---------- */
 
 function PhotoStrip() {
   return (
-    <section className="mx-auto max-w-screen-xl px-6 py-10 md:px-12 md:py-14 lg:px-24">
-      <div className="grid grid-cols-2 gap-3 md:gap-4">
-        {stripPhotos.map((item) => (
-          <figure key={item.src} className="relative overflow-hidden rounded-sm bg-card">
-            <img
-              src={item.src}
-              alt=""
-              loading="lazy"
-              className="block aspect-square w-full object-cover"
-            />
-            <PhotoCaption item={item} size="sm" />
-          </figure>
-        ))}
-      </div>
-    </section>
+    <div className="mb-28 grid grid-cols-2 gap-2 md:mb-40 md:gap-3">
+      {stripPhotos.map((item) => (
+        <figure key={item.src} className="relative overflow-hidden bg-card">
+          <img
+            src={item.src}
+            alt=""
+            loading="lazy"
+            className="block aspect-square w-full object-cover"
+          />
+          <PhotoCaption item={item} size="sm" />
+        </figure>
+      ))}
+    </div>
   );
 }
 
-/* ---------- Interests (compressed) ---------- */
+/* ---------- Interests ---------- */
 
 function Interests() {
   return (
-    <section id="interests" className="mx-auto max-w-screen-xl scroll-mt-20 px-6 py-16 md:px-12 md:py-24 lg:px-24">
-      <SectionHeader eyebrow="05 / Interests" title="Off the clock." />
+    <Section id="interests" label="05 / Interests">
+      <p className="font-serif text-3xl italic leading-snug text-foreground md:text-4xl">
+        Off the clock.
+      </p>
 
-      <div className="mt-10 grid max-w-4xl gap-12 md:grid-cols-2 md:gap-16">
-        <div>
-          <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
-            Currently reading
-          </h3>
-          <ol className="mt-5 space-y-5">
-            {reading.map((b) => (
-              <li key={b.title} className="border-b border-border/40 pb-4 last:border-0">
-                <div className="flex items-baseline justify-between gap-4">
-                  <span className="font-medium text-foreground">{b.title}</span>
-                  <span className="shrink-0 font-mono text-[11px] text-muted-foreground/70">
-                    {b.author}
-                  </span>
-                </div>
-                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                  {b.note}
-                </p>
-              </li>
-            ))}
-          </ol>
-        </div>
-
-        <div>
-          <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
-            Into
-          </h3>
-          <ul className="mt-5 space-y-3 text-sm leading-relaxed text-muted-foreground">
-            {intoList.map((line) => (
-              <li key={line} className="flex gap-3">
-                <span aria-hidden className="mt-2 h-px w-4 shrink-0 bg-border" />
-                <span>{line}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
+      <div className="mt-10">
+        <h3 className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+          Currently reading
+        </h3>
+        <ol className="mt-6 divide-y divide-border">
+          {reading.map((b) => (
+            <li key={b.title} className="py-5 first:pt-0 last:pb-0">
+              <div className="flex items-baseline justify-between gap-6">
+                <span className="font-serif text-2xl text-foreground">
+                  {b.title}
+                </span>
+                <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+                  {b.author}
+                </span>
+              </div>
+              <p className="mt-2 max-w-md text-base font-light leading-relaxed text-foreground/70">
+                {b.note}
+              </p>
+            </li>
+          ))}
+        </ol>
       </div>
-    </section>
+
+      <div className="mt-14">
+        <h3 className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+          Into
+        </h3>
+        <ul className="mt-6 space-y-3 text-base font-light leading-relaxed text-foreground/75">
+          {intoList.map((line) => (
+            <li key={line} className="flex gap-4">
+              <span aria-hidden className="mt-3 h-px w-5 shrink-0 bg-border" />
+              <span>{line}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </Section>
   );
 }
 
@@ -479,30 +533,39 @@ function Interests() {
 
 function Contact() {
   return (
-    <section id="contact" className="mx-auto max-w-screen-xl scroll-mt-20 px-6 py-20 md:px-12 md:py-28 lg:px-24">
-      <SectionHeader eyebrow="06 / Contact" title="Let's talk." />
-      <p className="mt-8 max-w-3xl font-serif text-2xl font-normal leading-snug tracking-tight text-foreground text-balance sm:text-3xl md:text-[2.25rem]">
-        If any of this resonates — strategy, AI, a photo you'd like to place —
-        the inbox is open.
+    <Section id="contact" label="06 / Contact">
+      <p className="max-w-lg font-serif text-3xl leading-snug text-foreground md:text-4xl">
+        If any of this <span className="mark-underline">resonates</span> —
+        strategy, AI, a photo you&apos;d like to place —{" "}
+        <span className="italic">the inbox is open.</span>
       </p>
 
-      <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4 text-sm">
-        <a
-          href="mailto:kshao2002@gmail.com"
-          className="group inline-flex items-baseline gap-1.5 border-b border-mint/40 pb-0.5 text-base font-medium text-foreground transition-colors hover:border-mint hover:text-mint"
-        >
-          kshao2002@gmail.com <span aria-hidden>→</span>
-        </a>
+      <a
+        href="mailto:kshao2002@gmail.com"
+        className="mt-10 block font-serif text-3xl italic underline decoration-1 underline-offset-8 transition-colors duration-500 hover:text-mint md:text-5xl"
+      >
+        kshao2002@gmail.com
+      </a>
+
+      <div className="mt-10 flex flex-wrap gap-x-10 gap-y-4 font-mono text-[11px] uppercase tracking-[0.18em]">
         <a
           href="https://www.linkedin.com/in/kevin-shao/"
           target="_blank"
           rel="noopener noreferrer"
-          className="text-muted-foreground transition-colors hover:text-foreground"
+          className="border-b border-foreground pb-1 transition-colors hover:border-mint hover:text-mint"
         >
           LinkedIn ↗
         </a>
+        <a
+          href="https://www.instagram.com/kevinshaoo/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="border-b border-foreground pb-1 transition-colors hover:border-mint hover:text-mint"
+        >
+          Instagram ↗
+        </a>
       </div>
-    </section>
+    </Section>
   );
 }
 
@@ -510,26 +573,16 @@ function Contact() {
 
 function SiteFooter() {
   return (
-    <footer className="mx-auto max-w-screen-xl px-6 pb-16 pt-6 text-xs text-muted-foreground md:px-12 lg:px-24">
-      <p>
-        Built quietly in {new Date().getFullYear()}. Set in Inter Tight,
-        Fraunces, and JetBrains Mono.
+    <footer className="grid grid-cols-1 gap-6 border-t border-border pt-10 md:grid-cols-10 md:gap-8">
+      <div className="md:col-span-4">
+        <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-mint">
+          Colophon
+        </span>
+      </div>
+      <p className="font-mono text-[10px] uppercase leading-relaxed tracking-[0.16em] text-muted-foreground md:col-span-6">
+        Built quietly in {new Date().getFullYear()} — set in Instrument Serif,
+        Work Sans, and JetBrains Mono.
       </p>
     </footer>
-  );
-}
-
-/* ---------- Section header ---------- */
-
-function SectionHeader({ eyebrow, title }: { eyebrow: string; title: string }) {
-  return (
-    <div className="max-w-3xl">
-      <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
-        {eyebrow}
-      </p>
-      <h2 className="mt-3 font-serif text-3xl font-normal leading-tight tracking-tight text-foreground text-balance sm:text-4xl">
-        {title}
-      </h2>
-    </div>
   );
 }
