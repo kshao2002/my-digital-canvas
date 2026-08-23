@@ -332,7 +332,7 @@ function Experience() {
 
   return (
     <Section id="experience" label="03 / Where I've been">
-      <p className="font-serif text-3xl italic leading-snug text-foreground md:text-4xl">
+      <p className="font-display text-3xl leading-snug text-foreground md:text-4xl">
         A chronology of places.
       </p>
       <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground/70">
