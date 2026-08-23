@@ -580,7 +580,7 @@ function SiteFooter() {
         </span>
       </div>
       <p className="font-mono text-[10px] uppercase leading-relaxed tracking-[0.16em] text-muted-foreground md:col-span-6">
-        Built quietly in {new Date().getFullYear()} — set in Instrument Serif,
+        Built quietly in {new Date().getFullYear()} — set in Space Grotesk,
         Work Sans, and JetBrains Mono.
       </p>
     </footer>
