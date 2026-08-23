@@ -208,7 +208,7 @@ function Hero() {
 
       <div className="md:col-span-6">
         <h1 className="font-serif text-5xl font-normal leading-[0.95] tracking-tight text-foreground text-balance md:text-7xl">
-          I&apos;m moving to <span className="mark-pill">Taipei</span> to bet on
+          I&apos;m moving to <span className="mark-underline">Taipei</span> to bet on
           myself.
           <span className="mt-3 block italic text-foreground/85">
             No blueprint, no <span className="mark-underline">network</span>, no
