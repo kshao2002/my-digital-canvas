@@ -113,4 +113,29 @@
 
   .text-balance { text-wrap: balance; }
   .text-pretty { text-wrap: pretty; }
+
+  /* Word-level marks — used sparingly inside sentences */
+  .mark-underline {
+    text-decoration: underline;
+    text-decoration-color: var(--green);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.28em;
+  }
+
+  .mark-accent {
+    color: var(--green);
+  }
+
+  .mark-pill {
+    background-color: color-mix(in oklab, var(--green) 14%, transparent);
+    border-radius: 0.2em;
+    padding: 0.06em 0.32em;
+    margin: 0 -0.06em;
+  }
+
+  .mark-italic {
+    font-family: var(--font-serif);
+    font-style: italic;
+  }
+
 }
