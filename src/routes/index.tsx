@@ -422,14 +422,14 @@ function Experience() {
 function Projects() {
   return (
     <Section id="projects" label="04 / Projects">
-      <p className="font-serif text-3xl italic leading-snug text-foreground md:text-4xl">
+      <p className="font-display text-3xl leading-snug text-foreground md:text-4xl">
         Two things worth pointing at.
       </p>
 
       <ul className="mt-10 divide-y divide-border">
         {projects.map((p) => (
           <li key={p.title} className="py-10 first:pt-0 last:pb-0">
-            <h3 className="font-serif text-3xl leading-tight text-foreground">
+            <h3 className="font-display text-3xl leading-tight text-foreground">
               {p.title}
             </h3>
             <p className="mt-4 max-w-lg text-lg font-light leading-relaxed text-foreground/75">
