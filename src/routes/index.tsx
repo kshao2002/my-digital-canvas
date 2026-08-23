@@ -485,7 +485,7 @@ function PhotoStrip() {
 function Interests() {
   return (
     <Section id="interests" label="05 / Interests">
-      <p className="font-serif text-3xl italic leading-snug text-foreground md:text-4xl">
+      <p className="font-display text-3xl leading-snug text-foreground md:text-4xl">
         Off the clock.
       </p>
 
@@ -497,7 +497,7 @@ function Interests() {
           {reading.map((b) => (
             <li key={b.title} className="py-5 first:pt-0 last:pb-0">
               <div className="flex items-baseline justify-between gap-6">
-                <span className="font-serif text-2xl text-foreground">
+                <span className="font-display text-2xl text-foreground">
                   {b.title}
                 </span>
                 <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
