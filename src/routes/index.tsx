@@ -368,7 +368,7 @@ function Experience() {
                 className={
                   "block transition-all " +
                   (major
-                    ? "font-serif text-2xl leading-snug text-foreground group-hover:italic"
+                    ? "font-display text-2xl leading-snug text-foreground"
                     : "text-base font-light leading-relaxed text-foreground/70 group-hover:text-foreground")
                 }
               >
