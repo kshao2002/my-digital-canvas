@@ -534,15 +534,15 @@ function Interests() {
 function Contact() {
   return (
     <Section id="contact" label="06 / Contact">
-      <p className="max-w-lg font-serif text-3xl leading-snug text-foreground md:text-4xl">
+      <p className="max-w-lg font-display text-3xl leading-snug text-foreground md:text-4xl">
         If any of this <span className="mark-underline">resonates</span> —
         strategy, AI, a photo you&apos;d like to place —{" "}
-        <span className="italic">the inbox is open.</span>
+        <span className="font-light">the inbox is open.</span>
       </p>
 
       <a
         href="mailto:kshao2002@gmail.com"
-        className="mt-10 block font-serif text-3xl italic underline decoration-1 underline-offset-8 transition-colors duration-500 hover:text-mint md:text-5xl"
+        className="mt-10 block font-display text-3xl underline decoration-1 underline-offset-8 transition-colors duration-500 hover:text-mint md:text-5xl"
       >
         kshao2002@gmail.com
       </a>
