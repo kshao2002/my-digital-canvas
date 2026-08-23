@@ -207,10 +207,10 @@ function Hero() {
       </div>
 
       <div className="md:col-span-6">
-        <h1 className="font-serif text-5xl font-normal leading-[0.95] tracking-tight text-foreground text-balance md:text-7xl">
+        <h1 className="font-display text-5xl font-medium leading-[0.95] tracking-tight text-foreground text-balance md:text-7xl">
           I&apos;m moving to <span className="mark-underline">Taipei</span> to bet on
           myself.
-          <span className="mt-3 block italic text-foreground/85">
+          <span className="mt-3 block font-light text-foreground/85">
             No blueprint, no <span className="mark-underline">network</span>, no
             safety net.
           </span>
@@ -249,7 +249,7 @@ function Hero() {
 function About() {
   return (
     <Section id="about" label="02 / About">
-      <p className="font-serif text-3xl leading-snug text-foreground md:text-4xl">
+      <p className="font-display text-3xl leading-snug text-foreground md:text-4xl">
         I&apos;ve always loved <span className="mark-underline">listening</span>{" "}
         and learning from the world around me.
       </p>
@@ -262,7 +262,7 @@ function About() {
           arrangement. Spend enough time in enough places and you start to
           notice there&apos;s no single definition of a normal life, just a lot
           of different ones, and everyone&apos;s fairly convinced theirs is the
-          right one. <span className="mark-italic mark-accent">Sonder</span> is
+          right one. <span className="mark-accent">Sonder</span> is
           the word. That&apos;s made it hard for me to trust the idea that
           there&apos;s one well-marked path that&apos;s correct, including
           whichever one I happen to be on.
@@ -332,7 +332,7 @@ function Experience() {
 
   return (
     <Section id="experience" label="03 / Where I've been">
-      <p className="font-serif text-3xl italic leading-snug text-foreground md:text-4xl">
+      <p className="font-display text-3xl leading-snug text-foreground md:text-4xl">
         A chronology of places.
       </p>
       <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground/70">
@@ -368,7 +368,7 @@ function Experience() {
                 className={
                   "block transition-all " +
                   (major
-                    ? "font-serif text-2xl leading-snug text-foreground group-hover:italic"
+                    ? "font-display text-2xl leading-snug text-foreground"
                     : "text-base font-light leading-relaxed text-foreground/70 group-hover:text-foreground")
                 }
               >
@@ -422,14 +422,14 @@ function Experience() {
 function Projects() {
   return (
     <Section id="projects" label="04 / Projects">
-      <p className="font-serif text-3xl italic leading-snug text-foreground md:text-4xl">
+      <p className="font-display text-3xl leading-snug text-foreground md:text-4xl">
         Two things worth pointing at.
       </p>
 
       <ul className="mt-10 divide-y divide-border">
         {projects.map((p) => (
           <li key={p.title} className="py-10 first:pt-0 last:pb-0">
-            <h3 className="font-serif text-3xl leading-tight text-foreground">
+            <h3 className="font-display text-3xl leading-tight text-foreground">
               {p.title}
             </h3>
             <p className="mt-4 max-w-lg text-lg font-light leading-relaxed text-foreground/75">
@@ -485,7 +485,7 @@ function PhotoStrip() {
 function Interests() {
   return (
     <Section id="interests" label="05 / Interests">
-      <p className="font-serif text-3xl italic leading-snug text-foreground md:text-4xl">
+      <p className="font-display text-3xl leading-snug text-foreground md:text-4xl">
         Off the clock.
       </p>
 
@@ -497,7 +497,7 @@ function Interests() {
           {reading.map((b) => (
             <li key={b.title} className="py-5 first:pt-0 last:pb-0">
               <div className="flex items-baseline justify-between gap-6">
-                <span className="font-serif text-2xl text-foreground">
+                <span className="font-display text-2xl text-foreground">
                   {b.title}
                 </span>
                 <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
@@ -534,15 +534,15 @@ function Interests() {
 function Contact() {
   return (
     <Section id="contact" label="06 / Contact">
-      <p className="max-w-lg font-serif text-3xl leading-snug text-foreground md:text-4xl">
+      <p className="max-w-lg font-display text-3xl leading-snug text-foreground md:text-4xl">
         If any of this <span className="mark-underline">resonates</span> —
         strategy, AI, a photo you&apos;d like to place —{" "}
-        <span className="italic">the inbox is open.</span>
+        <span className="font-light">the inbox is open.</span>
       </p>
 
       <a
         href="mailto:kshao2002@gmail.com"
-        className="mt-10 block font-serif text-3xl italic underline decoration-1 underline-offset-8 transition-colors duration-500 hover:text-mint md:text-5xl"
+        className="mt-10 block font-display text-3xl underline decoration-1 underline-offset-8 transition-colors duration-500 hover:text-mint md:text-5xl"
       >
         kshao2002@gmail.com
       </a>
@@ -580,7 +580,7 @@ function SiteFooter() {
         </span>
       </div>
       <p className="font-mono text-[10px] uppercase leading-relaxed tracking-[0.16em] text-muted-foreground md:col-span-6">
-        Built quietly in {new Date().getFullYear()} — set in Instrument Serif,
+        Built quietly in {new Date().getFullYear()} — set in Space Grotesk,
         Work Sans, and JetBrains Mono.
       </p>
     </footer>
