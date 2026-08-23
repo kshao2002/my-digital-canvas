@@ -2,6 +2,7 @@ import { useState } from "react";
 
 const links = [
   { href: "#about", label: "About" },
+  { href: "#experience", label: "Places" },
   { href: "#projects", label: "Projects" },
   { href: "#interests", label: "Interests" },
   { href: "#contact", label: "Contact" },
@@ -11,32 +12,32 @@ export function SiteNav() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 border-b border-border/70 bg-background/90 backdrop-blur-md">
-      <div className="mx-auto flex max-w-screen-xl items-center justify-between px-6 py-4 md:px-12 lg:px-24">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-md">
+      <div className="mx-auto flex w-full max-w-5xl items-center justify-between px-6 py-5 md:px-10">
         <a
           href="#top"
           onClick={() => setOpen(false)}
-          className="text-sm font-medium tracking-tight text-foreground transition-colors hover:text-mint"
+          className="font-mono text-[10px] uppercase tracking-[0.2em] text-foreground transition-colors hover:text-mint"
         >
           Kevin Shao
         </a>
 
         {/* Desktop nav */}
-        <nav className="hidden items-center gap-7 text-sm md:flex">
+        <nav className="hidden items-center gap-8 md:flex">
           {links.map((l) => (
             <a
               key={l.href}
               href={l.href}
-              className="text-muted-foreground transition-colors hover:text-foreground"
+              className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground transition-colors hover:text-mint"
             >
               {l.label}
             </a>
           ))}
           <a
             href="mailto:kshao2002@gmail.com"
-            className="inline-flex items-center gap-1.5 rounded-full border border-foreground/70 px-3.5 py-1.5 text-xs font-medium tracking-tight text-foreground transition-colors hover:border-foreground hover:bg-foreground hover:text-background"
+            className="border-b border-foreground pb-0.5 font-mono text-[10px] uppercase tracking-[0.2em] text-foreground transition-colors hover:border-mint hover:text-mint"
           >
-            Say hello <span aria-hidden>→</span>
+            Say hello →
           </a>
         </nav>
 
@@ -67,8 +68,8 @@ export function SiteNav() {
 
       {/* Mobile dropdown */}
       <div
-        className={`overflow-hidden border-t border-border/70 bg-background/95 backdrop-blur-md transition-all duration-300 md:hidden ${
-          open ? "max-h-80 opacity-100" : "max-h-0 opacity-0"
+        className={`overflow-hidden border-t border-border bg-background/95 backdrop-blur-md transition-all duration-300 md:hidden ${
+          open ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
         }`}
       >
         <nav className="flex flex-col px-6 py-2">
@@ -77,7 +78,7 @@ export function SiteNav() {
               key={l.href}
               href={l.href}
               onClick={() => setOpen(false)}
-              className="border-b border-border/40 py-3.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
+              className="border-b border-border py-4 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground transition-colors hover:text-mint"
             >
               {l.label}
             </a>
@@ -85,7 +86,7 @@ export function SiteNav() {
           <a
             href="mailto:kshao2002@gmail.com"
             onClick={() => setOpen(false)}
-            className="py-3.5 text-sm font-medium text-foreground"
+            className="py-4 font-mono text-[10px] uppercase tracking-[0.2em] text-foreground"
           >
             Say hello →
           </a>
