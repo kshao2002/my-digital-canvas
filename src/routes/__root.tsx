@@ -7,6 +7,7 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
+import { Analytics } from "@vercel/analytics/react";
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
@@ -120,6 +121,7 @@ function RootComponent() {
       <div className="pt-[57px]">
         <Outlet />
       </div>
+      <Analytics />
     </QueryClientProvider>
   );
 }

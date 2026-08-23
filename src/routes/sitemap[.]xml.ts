@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 
-const BASE_URL = "";
+// Update this once a custom domain is live — sitemap URLs must be absolute.
+const BASE_URL = "https://kevinshao.vercel.app";
 
 interface SitemapEntry {
   path: string;
@@ -13,11 +14,10 @@ export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
       GET: async () => {
+        // Single-page site — one canonical URL. Anchors (#about, #projects, etc.)
+        // aren't separate documents, so they don't get their own sitemap entries.
         const entries: SitemapEntry[] = [
           { path: "/", changefreq: "weekly", priority: "1.0" },
-          { path: "/about", changefreq: "monthly", priority: "0.8" },
-          { path: "/work", changefreq: "monthly", priority: "0.9" },
-          { path: "/contact", changefreq: "monthly", priority: "0.6" },
         ];
         const urls = entries.map((e) =>
           [

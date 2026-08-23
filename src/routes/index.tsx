@@ -1,21 +1,47 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import p01 from "@/assets/photos/p01.jpg";
+import p01webp from "@/assets/photos/p01.webp";
 import p02 from "@/assets/photos/p02.jpg";
+import p02webp from "@/assets/photos/p02.webp";
 import p03 from "@/assets/photos/p03.jpg";
+import p03webp from "@/assets/photos/p03.webp";
 import p04 from "@/assets/photos/p04.jpg";
+import p04webp from "@/assets/photos/p04.webp";
 import p05 from "@/assets/photos/p05.jpg";
+import p05webp from "@/assets/photos/p05.webp";
 import p06 from "@/assets/photos/p06.jpg";
+import p06webp from "@/assets/photos/p06.webp";
 import p07 from "@/assets/photos/p07.jpg";
+import p07webp from "@/assets/photos/p07.webp";
 import p08 from "@/assets/photos/p08.jpg";
+import p08webp from "@/assets/photos/p08.webp";
 import p09 from "@/assets/photos/p09.jpg";
+import p09webp from "@/assets/photos/p09.webp";
 import p11 from "@/assets/photos/p11.jpg";
+import p11webp from "@/assets/photos/p11.webp";
 import p12 from "@/assets/photos/p12.jpg";
+import p12webp from "@/assets/photos/p12.webp";
 import p13 from "@/assets/photos/p13.jpg";
+import p13webp from "@/assets/photos/p13.webp";
 import profpic2 from "@/assets/photos/profpic2.jpg";
+import profpic2webp from "@/assets/photos/profpic2.webp";
 
 // Hero portrait.
 const heroPhoto = profpic2;
+const heroPhotoWebp = profpic2webp;
+
+const PERSON_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Kevin Shao",
+  alumniOf: { "@type": "CollegeOrUniversity", name: "Northeastern University" },
+  url: "https://kevinshao.vercel.app",
+  email: "mailto:kshao2002@gmail.com",
+  sameAs: ["https://www.linkedin.com/in/kevin-shao/"],
+  description:
+    "Strategist turned builder, living nomadically in Taipei, figuring out what's next.",
+};
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -24,13 +50,13 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Kevin Shao — strategist turned builder, moving to Taipei. Capital One; formerly BCG, PwC, Stax, CareWallet. Photographer, traveler, reader.",
+          "Kevin Shao — strategist turned builder, living nomadically in Taipei. Photographer, traveler, reader.",
       },
       { property: "og:title", content: "Kevin Shao — Building in Taipei" },
       {
         property: "og:description",
         content:
-          "Strategist turned builder, moving to Taipei. Capital One; formerly BCG, PwC, Stax, CareWallet. Photographer, traveler, reader.",
+          "Strategist turned builder, living nomadically in Taipei. Photographer, traveler, reader.",
       },
     ],
     links: [{ rel: "canonical", href: "/" }],
@@ -40,24 +66,24 @@ export const Route = createFileRoute("/")({
 
 // Travel photos with location + camera captions.
 // Four interludes woven between sections; the rest fill the 3×3 strip.
-type Photo = { src: string; place: string; camera?: string };
+type Photo = { src: string; webp: string; place: string; camera?: string };
 
 const interludePhotos: Photo[] = [
-  { src: p01, place: "Hvalfjarðarsveit, Iceland", camera: "Fujifilm X-T30 II" },
-  { src: p09, place: "Kyoto, Japan", camera: "iPhone" },
-  { src: p13, place: "San Juan, PR", camera: "Fujifilm X-T30 III" },
-  { src: p02, place: "Jökulsárlón, Iceland", camera: "Fujifilm X-T30 II" },
+  { src: p01, webp: p01webp, place: "Hvalfjarðarsveit, Iceland", camera: "Fujifilm X-T30 II" },
+  { src: p09, webp: p09webp, place: "Kyoto, Japan", camera: "iPhone" },
+  { src: p13, webp: p13webp, place: "San Juan, PR", camera: "Fujifilm X-T30 III" },
+  { src: p02, webp: p02webp, place: "Jökulsárlón, Iceland", camera: "Fujifilm X-T30 II" },
 ];
 
 const stripPhotos: Photo[] = [
-  { src: p04, place: "Kyoto, Japan", camera: "Canon G7X" },
-  { src: p03, place: "Boston, MA", camera: "Canon G7X" },
-  { src: p05, place: "Copenhagen, Denmark", camera: "Fujifilm X-T30 III" },
-  { src: p06, place: "Copenhagen, Denmark", camera: "Fujifilm X-T30 III" },
-  { src: p07, place: "Copenhagen, Denmark", camera: "Fujifilm X-T30 III" },
-  { src: p08, place: "Amsterdam, Netherlands", camera: "Fujifilm X-T30 III" },
-  { src: p11, place: "Singapore", camera: "Canon G7X" },
-  { src: p12, place: "San Juan, PR", camera: "Fujifilm X-T30 III" },
+  { src: p04, webp: p04webp, place: "Kyoto, Japan", camera: "Canon G7X" },
+  { src: p03, webp: p03webp, place: "Boston, MA", camera: "Canon G7X" },
+  { src: p05, webp: p05webp, place: "Copenhagen, Denmark", camera: "Fujifilm X-T30 III" },
+  { src: p06, webp: p06webp, place: "Copenhagen, Denmark", camera: "Fujifilm X-T30 III" },
+  { src: p07, webp: p07webp, place: "Copenhagen, Denmark", camera: "Fujifilm X-T30 III" },
+  { src: p08, webp: p08webp, place: "Amsterdam, Netherlands", camera: "Fujifilm X-T30 III" },
+  { src: p11, webp: p11webp, place: "Singapore", camera: "Canon G7X" },
+  { src: p12, webp: p12webp, place: "San Juan, PR", camera: "Fujifilm X-T30 III" },
 ];
 
 // Vertical timeline. tier "major" = a place (bigger dot); "minor" = something that
@@ -74,13 +100,10 @@ const timeline: TimelineEntry[] = [
   { date: "jul 2002 — aug 2020", tier: "major", label: "Plano, TX", note: "grew up in Plano, TX" },
   { date: "aug 2020", tier: "major", label: "Boston, MA", note: "left Texas for Northeastern University — Boston, MA. escaped the bubble" },
   { date: "jul — aug 2021", tier: "major", label: "New York, NY", note: "New York, NY. internship at Montefiore Hospital in the Bronx" },
-  { date: "sep 2021", tier: "minor", label: "barista job", note: "started a barista job at Caffe Bene, quit in a month" },
-  { date: "jan 2022", tier: "minor", label: "BCG co-op", note: "first co-op at BCG on the digital health knowledge team" },
+  { date: "sep 2021 — jul 2024", tier: "minor", label: "three co-ops, one bad barista job", note: "barista at Caffe Bene for a month before quitting, then co-ops at BCG, PwC, and Stax, always circling back to consulting" },
   { date: "jul 2022", tier: "major", label: "London", note: "London School of Economics summer session" },
   { date: "oct 2022", tier: "minor", label: "started HSG", note: "got the idea to start Huntington Strategy Group" },
-  { date: "jan 2023", tier: "minor", label: "PwC co-op", note: "consulting co-op at PwC" },
   { date: "sep 2023", tier: "minor", label: "CareWallet", note: "joined CareWallet, a healthtech startup, to lead growth. competed in a few startup competitions" },
-  { date: "jul 2024", tier: "minor", label: "Stax co-op", note: "started 3rd co-op at Stax, still shooting for consulting" },
   { date: "jan 2025", tier: "major", label: "Europe, solo", note: "solo traveled for the first time — London, Paris, Madrid, Barcelona, Seville" },
   { date: "may 2025", tier: "minor", label: "graduated", note: "graduated. left Boston" },
   { date: "may — jul 2025", tier: "major", label: "Asia", note: "Japan, Singapore, Thailand, China, South Korea, Indonesia. never anywhere more than 2 weeks at a time" },
@@ -115,7 +138,7 @@ const reading = [
   {
     title: "The Power of Now",
     author: "Eckhart Tolle",
-    note: "A reminder to stay present rather than getting lost in what's next.",
+    note: "About staying present instead of getting lost in what's coming next.",
   },
   {
     title: "The Pathless Path",
@@ -125,7 +148,7 @@ const reading = [
   {
     title: "Greenlights",
     author: "Matthew McConaughey",
-    note: "What looks like an obstacle usually has a green light in it if you're looking for one.",
+    note: "His case for finding the opportunity inside whatever setback you're dealing with.",
   },
 ];
 
@@ -140,16 +163,21 @@ const intoList = [
 function Home() {
   return (
     <div id="top" className="bg-background text-foreground selection:bg-mint/20">
+      <script
+        type="application/ld+json"
+        // eslint-disable-next-line react/no-danger
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_SCHEMA) }}
+      />
       <div className="mx-auto w-full max-w-5xl px-6 pb-24 pt-12 md:px-10 md:pt-20">
         <Hero />
         <Interlude item={interludePhotos[0]} />
         <About />
         <Interlude item={interludePhotos[1]} />
-        <Experience />
-        <Interlude item={interludePhotos[2]} />
         <Projects />
-        <PhotoStrip />
+        <Interlude item={interludePhotos[2]} />
         <Interests />
+        <Experience />
+        <PhotoStrip />
         <Contact />
         <Interlude item={interludePhotos[3]} />
         <SiteFooter />
@@ -199,11 +227,16 @@ function Hero() {
         <div className="w-fit border-b border-border pb-2 font-mono text-[10px] uppercase tracking-[0.2em] text-mint">
           01 / Intro
         </div>
-        <img
-          src={heroPhoto}
-          alt="Kevin Shao"
-          className="mt-8 h-56 w-44 object-cover object-center grayscale transition-all duration-700 hover:grayscale-0 md:h-64 md:w-48"
-        />
+        <picture>
+          <source srcSet={heroPhotoWebp} type="image/webp" />
+          <img
+            src={heroPhoto}
+            alt="Kevin Shao"
+            width={176}
+            height={256}
+            className="mt-8 h-56 w-44 object-cover object-center grayscale transition-all duration-700 hover:grayscale-0 md:h-64 md:w-48"
+          />
+        </picture>
       </div>
 
       <div className="md:col-span-6">
@@ -217,10 +250,12 @@ function Hero() {
         </h1>
 
         <p className="mt-10 max-w-lg text-lg font-light leading-relaxed text-muted-foreground">
-          Currently a business analyst at{" "}
-          <span className="mark-accent">Capital One</span>. Previously BCG, PwC,
-          Stax, and CareWallet. Off the clock: photographer, traveler, and
-          somewhere in the middle of three books.
+          No job title right now, and I&apos;m not exactly looking for one.
+          Living nomadically in{" "}
+          <span className="mark-accent">Taipei</span>, spending my days
+          writing, sitting in third spaces, trying to figure out what I
+          actually want to build, and what any of this is for. Off the clock:
+          photographer, traveler, somewhere in the middle of three books.
         </p>
 
         <div className="mt-10 flex flex-wrap items-center gap-x-10 gap-y-4 font-mono text-[11px] uppercase tracking-[0.18em]">
@@ -276,11 +311,11 @@ function About() {
           kinds of environments energize me.
         </p>
         <p>
-          That&apos;s a big part of why I&apos;m moving to Taipei: for{" "}
-          <span className="mark-underline">reinvention</span>. Taipei is where
-          I&apos;m going to get a real signal, to actually understand what
-          people in a completely different society might need, before I try to
-          build anything.
+          That&apos;s a big part of why I&apos;m in Taipei now: for{" "}
+          <span className="mark-underline">reinvention</span>. I came here to
+          get a real signal, to actually understand what people in a
+          completely different society might need, before I try to build
+          anything.
         </p>
       </div>
     </Section>
@@ -292,12 +327,15 @@ function About() {
 function Interlude({ item }: { item: Photo }) {
   return (
     <figure className="relative mb-28 overflow-hidden bg-card md:mb-40">
-      <img
-        src={item.src}
-        alt=""
-        loading="lazy"
-        className="block h-[46vh] max-h-[620px] min-h-[300px] w-full object-cover md:h-[58vh]"
-      />
+      <picture>
+        <source srcSet={item.webp} type="image/webp" />
+        <img
+          src={item.src}
+          alt=""
+          loading="lazy"
+          className="block h-[46vh] max-h-[620px] min-h-[300px] w-full object-cover md:h-[58vh]"
+        />
+      </picture>
       <PhotoCaption item={item} size="lg" />
     </figure>
   );
@@ -331,7 +369,7 @@ function Experience() {
     );
 
   return (
-    <Section id="experience" label="03 / Where I've been">
+    <Section id="experience" label="05 / Where I've been">
       <p className="font-display text-3xl leading-snug text-foreground md:text-4xl">
         A chronology of places.
       </p>
@@ -421,7 +459,7 @@ function Experience() {
 
 function Projects() {
   return (
-    <Section id="projects" label="04 / Projects">
+    <Section id="projects" label="03 / Projects">
       <p className="font-display text-3xl leading-snug text-foreground md:text-4xl">
         Two things worth pointing at.
       </p>
@@ -467,12 +505,15 @@ function PhotoStrip() {
     <div className="mb-28 grid grid-cols-2 gap-2 md:mb-40 md:gap-3">
       {stripPhotos.map((item) => (
         <figure key={item.src} className="relative overflow-hidden bg-card">
-          <img
-            src={item.src}
-            alt=""
-            loading="lazy"
-            className="block aspect-square w-full object-cover"
-          />
+          <picture>
+            <source srcSet={item.webp} type="image/webp" />
+            <img
+              src={item.src}
+              alt=""
+              loading="lazy"
+              className="block aspect-square w-full object-cover"
+            />
+          </picture>
           <PhotoCaption item={item} size="sm" />
         </figure>
       ))}
@@ -484,7 +525,7 @@ function PhotoStrip() {
 
 function Interests() {
   return (
-    <Section id="interests" label="05 / Interests">
+    <Section id="interests" label="04 / Interests">
       <p className="font-display text-3xl leading-snug text-foreground md:text-4xl">
         Off the clock.
       </p>
@@ -531,7 +572,42 @@ function Interests() {
 
 /* ---------- Contact ---------- */
 
+type FormStatus = "idle" | "sending" | "success" | "error";
+
 function Contact() {
+  const [status, setStatus] = useState<FormStatus>("idle");
+  const [errorMsg, setErrorMsg] = useState("");
+
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setStatus("sending");
+    setErrorMsg("");
+
+    const form = e.currentTarget;
+    const data = Object.fromEntries(new FormData(form).entries());
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      const body = await res.json().catch(() => ({}));
+
+      if (!res.ok) {
+        setErrorMsg(body.error || "Something went wrong. Try emailing directly instead.");
+        setStatus("error");
+        return;
+      }
+
+      setStatus("success");
+      form.reset();
+    } catch {
+      setErrorMsg("Couldn't reach the server. Try emailing directly instead.");
+      setStatus("error");
+    }
+  }
+
   return (
     <Section id="contact" label="06 / Contact">
       <p className="max-w-lg font-display text-3xl leading-snug text-foreground md:text-4xl">
@@ -540,14 +616,78 @@ function Contact() {
         <span className="font-light">the inbox is open.</span>
       </p>
 
-      <a
-        href="mailto:kshao2002@gmail.com"
-        className="mt-10 block font-display text-3xl underline decoration-1 underline-offset-8 transition-colors duration-500 hover:text-mint md:text-5xl"
-      >
-        kshao2002@gmail.com
-      </a>
+      {status === "success" ? (
+        <p className="mt-10 max-w-md font-display text-2xl leading-snug text-foreground">
+          Sent — I&apos;ll get back to you soon.
+        </p>
+      ) : (
+        <form onSubmit={handleSubmit} className="mt-10 max-w-md space-y-6">
+          <input
+            type="text"
+            name="website"
+            tabIndex={-1}
+            autoComplete="off"
+            className="hidden"
+            aria-hidden="true"
+          />
+          <div>
+            <label htmlFor="name" className="sr-only">Name</label>
+            <input
+              id="name"
+              name="name"
+              type="text"
+              required
+              placeholder="Name"
+              className="w-full border-b border-border bg-transparent py-2 text-lg font-light text-foreground placeholder:text-muted-foreground focus:border-mint focus:outline-none"
+            />
+          </div>
+          <div>
+            <label htmlFor="email" className="sr-only">Email</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              required
+              placeholder="Email"
+              className="w-full border-b border-border bg-transparent py-2 text-lg font-light text-foreground placeholder:text-muted-foreground focus:border-mint focus:outline-none"
+            />
+          </div>
+          <div>
+            <label htmlFor="message" className="sr-only">Message</label>
+            <textarea
+              id="message"
+              name="message"
+              required
+              rows={3}
+              placeholder="Message"
+              className="w-full resize-none border-b border-border bg-transparent py-2 text-lg font-light text-foreground placeholder:text-muted-foreground focus:border-mint focus:outline-none"
+            />
+          </div>
+
+          {status === "error" && (
+            <p className="text-sm text-destructive">{errorMsg}</p>
+          )}
+
+          <button
+            type="submit"
+            disabled={status === "sending"}
+            className="group inline-flex items-center gap-2 border-b border-foreground pb-1 font-mono text-[11px] uppercase tracking-[0.18em] transition-colors hover:border-mint hover:text-mint disabled:opacity-60"
+          >
+            {status === "sending" ? "Sending…" : "Send message"}
+            {status !== "sending" && (
+              <span aria-hidden className="transition-transform group-hover:translate-x-0.5">→</span>
+            )}
+          </button>
+        </form>
+      )}
 
       <div className="mt-10 flex flex-wrap gap-x-10 gap-y-4 font-mono text-[11px] uppercase tracking-[0.18em]">
+        <a
+          href="mailto:kshao2002@gmail.com"
+          className="border-b border-foreground pb-1 transition-colors hover:border-mint hover:text-mint"
+        >
+          kshao2002@gmail.com
+        </a>
         <a
           href="https://www.linkedin.com/in/kevin-shao/"
           target="_blank"

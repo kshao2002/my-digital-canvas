@@ -2,9 +2,9 @@ import { useState } from "react";
 
 const links = [
   { href: "#about", label: "About" },
-  { href: "#experience", label: "Places" },
   { href: "#projects", label: "Projects" },
   { href: "#interests", label: "Interests" },
+  { href: "#experience", label: "Places" },
   { href: "#contact", label: "Contact" },
 ] as const;
 
