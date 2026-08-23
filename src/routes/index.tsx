@@ -249,7 +249,7 @@ function Hero() {
 function About() {
   return (
     <Section id="about" label="02 / About">
-      <p className="font-serif text-3xl leading-snug text-foreground md:text-4xl">
+      <p className="font-display text-3xl leading-snug text-foreground md:text-4xl">
         I&apos;ve always loved <span className="mark-underline">listening</span>{" "}
         and learning from the world around me.
       </p>
@@ -262,7 +262,7 @@ function About() {
           arrangement. Spend enough time in enough places and you start to
           notice there&apos;s no single definition of a normal life, just a lot
           of different ones, and everyone&apos;s fairly convinced theirs is the
-          right one. <span className="mark-italic mark-accent">Sonder</span> is
+          right one. <span className="mark-accent">Sonder</span> is
           the word. That&apos;s made it hard for me to trust the idea that
           there&apos;s one well-marked path that&apos;s correct, including
           whichever one I happen to be on.
