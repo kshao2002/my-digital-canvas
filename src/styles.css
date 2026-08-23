@@ -135,9 +135,4 @@
     margin: 0 -0.06em;
   }
 
-  .mark-italic {
-    font-family: var(--font-serif);
-    font-style: italic;
-  }
-
 }
