@@ -241,7 +241,7 @@ function Hero() {
 
       <div className="md:col-span-6">
         <h1 className="font-display text-5xl font-medium leading-[0.95] tracking-tight text-foreground text-balance md:text-7xl">
-          I&apos;m moving to <span className="mark-underline">Taipei</span> to bet on
+          I moved to <span className="mark-underline">Taipei</span> to bet on
           myself.
           <span className="mt-3 block font-light text-foreground/85">
             No blueprint, no <span className="mark-underline">network</span>, no
@@ -250,12 +250,11 @@ function Hero() {
         </h1>
 
         <p className="mt-10 max-w-lg text-lg font-light leading-relaxed text-muted-foreground">
-          No job title right now, and I&apos;m not exactly looking for one.
-          Living nomadically in{" "}
+          Currently building a community platform connecting humans to
+          humans. Living nomadically in{" "}
           <span className="mark-accent">Taipei</span>, spending my days
-          writing, sitting in third spaces, trying to figure out what I
-          actually want to build, and what any of this is for. Off the clock:
-          photographer, traveler, somewhere in the middle of three books.
+          writing, learning no code tools, and finding community in third
+          spaces.
         </p>
 
         <div className="mt-10 flex flex-wrap items-center gap-x-10 gap-y-4 font-mono text-[11px] uppercase tracking-[0.18em]">
