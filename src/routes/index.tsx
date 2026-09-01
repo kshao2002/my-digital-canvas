@@ -125,7 +125,7 @@ const projects = [
     hrefLabel: "Annual Report",
   },
   {
-    title: "Substack",
+    title: "Personal Branding",
     blurb:
       "Writing to cultivate a community and encourage discourse. Sharing personal stories, opinions on community, and building a personal brand.",
     stack: ["Creative Writing", "Research"],
@@ -240,7 +240,7 @@ function Hero() {
             alt="Kevin Shao"
             width={176}
             height={256}
-            className="mt-8 h-56 w-44 object-cover object-center grayscale transition-all duration-700 hover:grayscale-0 md:h-64 md:w-48"
+            className="mt-8 h-56 w-44 object-cover object-center md:h-64 md:w-48"
           />
         </picture>
       </div>
@@ -708,6 +708,14 @@ function Contact() {
           className="border-b border-foreground pb-1 transition-colors hover:border-mint hover:text-mint"
         >
           Instagram ↗
+        </a>
+        <a
+          href="https://substack.com/@kshao2002"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="border-b border-foreground pb-1 transition-colors hover:border-mint hover:text-mint"
+        >
+          Substack ↗
         </a>
       </div>
     </Section>
