@@ -117,20 +117,26 @@ const timeline: TimelineEntry[] = [
 
 const projects = [
   {
-    title: "This website",
-    blurb:
-      "Built with Lovable and Claude Code. Most of the work was reacting to drafts and rewriting them until they actually sounded like me, not generic AI output.",
-    stack: ["TanStack Start", "Tailwind", "Lovable"],
-    href: "https://github.com/kshao2002/my-digital-canvas",
-    hrefLabel: "GitHub",
-  },
-  {
     title: "Huntington Strategy Group",
     blurb:
-      "My brainchild. Founded Northeastern's first social impact strategy consulting group alongside 4 peers. Scaled the team from 2 projects and 12 consultants every semester to 4 projects and 40 consultants.",
+      "My brainchild. Founded Northeastern's first social impact strategy consulting group alongside 4 peers. Scaled it to a 40-member community working with clients across 4 impact verticals.",
     stack: ["Operator", "Consulting", "Business Development", "Leadership"],
     href: "/hsg-annual-report-2024-2025.pdf",
     hrefLabel: "Annual Report",
+  },
+  {
+    title: "Substack",
+    blurb:
+      "Writing to cultivate a community and encourage discourse. Sharing personal stories, opinions on community, and building a personal brand.",
+    stack: ["Creative Writing", "Research"],
+    href: "https://substack.com/@kshao2002",
+    hrefLabel: "Substack",
+  },
+  {
+    title: "Habit Tracker",
+    blurb:
+      "Keeping myself accountable - built a focus screen-time feature, customized chatbot, and habit tracking for my goals across adventure, career, community, and health.",
+    stack: ["Claude Code", "AI Agents", "Workflow Automation"],
   },
 ];
 
@@ -143,7 +149,7 @@ const reading = [
   {
     title: "The Pathless Path",
     author: "Paul Millerd",
-    note: "He left consulting and moved to Taiwan without a plan. Reading it feels like a preview.",
+    note: "Exploring alternative paths outside of my default environment.",
   },
   {
     title: "Greenlights",
@@ -153,11 +159,11 @@ const reading = [
 ];
 
 const intoList = [
-  "Travel — 13 countries in the past two years",
-  "Photography — Fujifilm X-T30 III, mostly slow walks",
-  "Sustainable fashion — designer resale as a hobby-sport",
-  "Poker — 2/5 and 5/10, treating decisions like bets",
-  "Sports — heartbroken Mavs fan; deep into football and soccer",
+  "Travel — 14 countries in the past two years",
+  "Photography — Taking my Fujifilm XT30-iii on slow walks",
+  "Sustainable fashion — deep dive into the world of burando furugi (ブランド古着)",
+  "Poker — 2/5 and 5/10, cut my teeth treating decisions like bets",
+  "Sports — heartbroken Mavs fan, 2x fantasy football champion",
 ];
 
 function Home() {
@@ -458,7 +464,7 @@ function Projects() {
   return (
     <Section id="projects" label="03 / Projects">
       <p className="font-display text-3xl leading-snug text-foreground md:text-4xl">
-        Two things worth pointing at.
+        A few things worth pointing at.
       </p>
 
       <ul className="mt-10 divide-y divide-border">
@@ -480,14 +486,16 @@ function Projects() {
                 </li>
               ))}
             </ul>
-            <a
-              href={p.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-6 inline-flex items-baseline gap-1.5 border-b border-foreground pb-1 font-mono text-[11px] uppercase tracking-[0.18em] transition-colors hover:border-mint hover:text-mint"
-            >
-              {p.hrefLabel} <span aria-hidden>↗</span>
-            </a>
+            {p.href && (
+              <a
+                href={p.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-6 inline-flex items-baseline gap-1.5 border-b border-foreground pb-1 font-mono text-[11px] uppercase tracking-[0.18em] transition-colors hover:border-mint hover:text-mint"
+              >
+                {p.hrefLabel} <span aria-hidden>↗</span>
+              </a>
+            )}
           </li>
         ))}
       </ul>
