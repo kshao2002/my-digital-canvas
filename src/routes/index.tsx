@@ -293,13 +293,12 @@ function About() {
       <div className="mt-8 space-y-6 text-lg font-light leading-relaxed text-foreground/80">
         <p>
           Most of that happens when I&apos;m away from my temporary living
-          arrangement. Spend enough time in enough places and you start to
-          notice there&apos;s no single definition of a normal life, just a lot
-          of different ones, and everyone&apos;s fairly convinced theirs is the
-          right one. <span className="mark-accent">Sonder</span> is
-          the word. That&apos;s made it hard for me to trust the idea that
+          arrangement. In traveling to 14 countries over the past 2 years,
+          I&apos;ve discovered that there&apos;s no single definition of a
+          normal life. That&apos;s made it hard for me to trust the idea that
           there&apos;s one well-marked path that&apos;s correct, including
-          whichever one I happen to be on.
+          whichever one I happen to be on. I&apos;m someone who wants to
+          explore every possible alternative before continuing down one path.
         </p>
         <p>
           The other thing travel has taught me about myself is that the more
@@ -313,8 +312,7 @@ function About() {
           That&apos;s a big part of why I&apos;m in Taipei now: for{" "}
           <span className="mark-underline">reinvention</span>. I came here to
           get a real signal, to actually understand what people in a
-          completely different society might need, before I try to build
-          anything.
+          completely different society might need.
         </p>
       </div>
     </Section>
