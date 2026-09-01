@@ -1,4 +1,4 @@
-# kevinshao.com
+# kevinshao.dev
 
 My personal site. One page: who I am, where I've been, what I'm doing next.
 
