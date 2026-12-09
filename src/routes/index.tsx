@@ -38,9 +38,13 @@ const PERSON_SCHEMA = {
   alumniOf: { "@type": "CollegeOrUniversity", name: "Northeastern University" },
   url: "https://kevinshao.vercel.app",
   email: "mailto:kshao2002@gmail.com",
-  sameAs: ["https://www.linkedin.com/in/kevin-shao/"],
+  sameAs: [
+    "https://www.linkedin.com/in/kevin-shao/",
+    "https://substack.com/@kshao2002",
+  ],
+  homeLocation: { "@type": "Place", name: "New York, NY" },
   description:
-    "Strategist turned builder, living nomadically in Taipei, figuring out what's next.",
+    "Former consultant who left the well-marked path. Based in New York, working out how to bring people together.",
 };
 
 export const Route = createFileRoute("/")({
@@ -50,13 +54,13 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Kevin Shao — strategist turned builder, living nomadically in Taipei. Photographer, traveler, reader.",
+          "Kevin Shao left the well-marked path to see what else is out there. Based in New York. Photographer, traveler, reader.",
       },
-      { property: "og:title", content: "Kevin Shao — Building in Taipei" },
+      { property: "og:title", content: "Kevin Shao" },
       {
         property: "og:description",
         content:
-          "Strategist turned builder, living nomadically in Taipei. Photographer, traveler, reader.",
+          "Left the well-marked path to see what else is out there. Based in New York. Photographer, traveler, reader.",
       },
     ],
     links: [{ rel: "canonical", href: "/" }],
@@ -112,7 +116,8 @@ const timeline: TimelineEntry[] = [
   { date: "feb 2026", tier: "major", label: "Puerto Rico", note: "Puerto Rico. vacation instead of travel for once" },
   { date: "may 2026", tier: "major", label: "Berlin · Copenhagen · Amsterdam", note: "Berlin, Copenhagen, Amsterdam. realized there were infinite paths I could take, and I needn't succumb to path dependence" },
   { date: "jul 2026", tier: "minor", label: "put in my 2 weeks", note: "put in my 2 weeks" },
-  { date: "aug 2026", tier: "major", label: "Taipei", note: "starting from zero, on purpose — getting close to the people building AI, and figuring out what to build myself" },
+  { date: "aug 2026", tier: "major", label: "Taipei", note: "lived nomadically, spending my days writing, learning no code tools, and finding community in third spaces" },
+  { date: "now", tier: "major", label: "New York, NY", note: "back in New York, meeting people and working out how to bring them together through music, dance, and learning" },
 ];
 
 const projects = [
@@ -247,20 +252,20 @@ function Hero() {
 
       <div className="md:col-span-6">
         <h1 className="font-display text-5xl font-medium leading-[0.95] tracking-tight text-foreground text-balance md:text-7xl">
-          I moved to <span className="mark-underline">Taipei</span> to bet on
-          myself.
-          <span className="mt-3 block font-light text-foreground/85">
-            No blueprint, no <span className="mark-underline">network</span>, no
-            safety net.
-          </span>
+          I left the{" "}
+          <span className="mark-underline">
+            <span className="whitespace-nowrap">well-marked</span> path
+          </span>{" "}
+          to see what else is out there.
         </h1>
 
         <p className="mt-10 max-w-lg text-lg font-light leading-relaxed text-muted-foreground">
-          Currently building a community platform connecting humans to
-          humans. Living nomadically in{" "}
-          <span className="mark-accent">Taipei</span>, spending my days
-          writing, learning no code tools, and finding community in third
-          spaces.
+          I&apos;m Kevin. I came up through consulting and finance, started a
+          social impact consulting group in college, and left my corporate job
+          in August. After some time in Taipei, I&apos;m in{" "}
+          <span className="mark-accent">New York</span>, meeting people and
+          working out how to bring them together through music, dance, and
+          learning.
         </p>
 
         <div className="mt-10 flex flex-wrap items-center gap-x-10 gap-y-4 font-mono text-[11px] uppercase tracking-[0.18em]">
@@ -315,8 +320,8 @@ function About() {
           kinds of environments energize me.
         </p>
         <p>
-          That&apos;s a big part of why I&apos;m in Taipei now: for{" "}
-          <span className="mark-underline">reinvention</span>. I came here to
+          That&apos;s a big part of why I went to Taipei: for{" "}
+          <span className="mark-underline">reinvention</span>. I went there to
           get a real signal, to actually understand what people in a
           completely different society might need.
         </p>
